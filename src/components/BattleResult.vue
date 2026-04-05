@@ -3,38 +3,38 @@
     <div class="result-container" :class="{ victory: won, defeat: !won }" @click="handleContainerClick">
       <!-- Result Header -->
       <div class="result-header">
-        <h1 class="result-title">{{ won ? 'VICTORY!' : 'DEFEAT' }}</h1>
-        <div class="result-subtitle">{{ won ? 'You captured' : 'You lost to' }} {{ guestName }}!</div>
+        <h1 class="result-title">{{ won ? t('result.victory') : t('result.defeat') }}</h1>
+        <div class="result-subtitle">{{ won ? t('result.captured', { name: guestName }) : t('result.lost', { name: guestName }) }}</div>
       </div>
 
       <!-- Stats Display -->
       <div class="stats-container">
         <div class="stat-row">
-          <span class="stat-label">Questions Answered:</span>
+          <span class="stat-label">{{ t('result.questionsAnswered') }}</span>
           <span class="stat-value">{{ stats.totalQuestions }}</span>
         </div>
         <div class="stat-row">
-          <span class="stat-label">Correct Answers:</span>
+          <span class="stat-label">{{ t('result.correctAnswers') }}</span>
           <span class="stat-value correct">{{ stats.correctAnswers }}</span>
         </div>
         <div class="stat-row">
-          <span class="stat-label">Wrong Answers:</span>
+          <span class="stat-label">{{ t('result.wrongAnswers') }}</span>
           <span class="stat-value wrong">{{ stats.wrongAnswers }}</span>
         </div>
         <div class="stat-row">
-          <span class="stat-label">Accuracy:</span>
+          <span class="stat-label">{{ t('result.accuracy') }}</span>
           <span class="stat-value">{{ accuracy }}%</span>
         </div>
         <div class="stat-row">
-          <span class="stat-label">Total XP:</span>
+          <span class="stat-label">{{ t('result.totalXp') }}</span>
           <span class="stat-value">{{ totalXp }}</span>
         </div>
         <div v-if="won" class="stat-row highlight">
-          <span class="stat-label">XP Increased:</span>
+          <span class="stat-label">{{ t('result.xpGained') }}</span>
           <span class="stat-value xp">+{{ stats.xpGained }}</span>
         </div>
         <div v-if="stats.perfectBattle" class="perfect-badge">
-          ⭐ PERFECT BATTLE! HP +{{ stats.hpGained || 20 }} ⭐
+          {{ t('result.perfectBattle', { n: stats.hpGained || 20 }) }}
         </div>
       </div>
 
@@ -49,7 +49,7 @@
           type="button"
         >
           <Icon class="result-btn-icon" :icon="redo" />
-          Try Again
+          {{ t('result.tryAgain') }}
         </button>
         <button
           class="result-btn continue-btn"
@@ -59,7 +59,7 @@
           type="button"
         >
           <Icon class="result-btn-icon" :icon="arrowRight" />
-          {{ won ? 'Continue' : 'Return' }}
+          {{ won ? t('result.continue') : t('result.return') }}
         </button>
       </div>
 
@@ -71,13 +71,13 @@
           rel="noopener noreferrer"
         >
           <Icon class="episode-link-icon" :icon="externalLink" />
-          Learn more from the episode
+          {{ t('result.learnMore') }}
         </a>
       </div>
 
       <!-- Keyboard hint -->
       <div class="keyboard-hint">
-        ← → Arrow keys to select | ENTER to confirm
+        {{ t('result.keyHint') }}
       </div>
     </div>
   </div>
@@ -85,10 +85,12 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Icon } from '@iconify/vue';
 import externalLink from '@iconify/icons-pixelarticons/external-link';
 import redo from '@iconify/icons-pixelarticons/redo';
 import arrowRight from '@iconify/icons-pixelarticons/arrow-right';
+const { t } = useI18n();
 
 const props = defineProps({
   isActive: Boolean,
