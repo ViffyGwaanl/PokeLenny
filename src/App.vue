@@ -597,6 +597,19 @@ onMounted(() => {
     sessionId.value = newSessionId;
     console.log('Session started in App.vue:', newSessionId);
   });
+
+  EventBus.on('lang-changed', async (lang) => {
+    const questionsFile = lang === 'zh' ? '/assets/questions-zh.json' : '/assets/questions.json';
+    try {
+      const response = await fetch(questionsFile);
+      const questionsData = await response.json();
+      guestDataManager.loadQuestionsData(questionsData);
+      collection.value = guestDataManager.selectAllGuestsForFixedStages();
+      console.log('Questions reloaded for language:', lang);
+    } catch (err) {
+      console.warn('Failed to reload questions for language change:', err);
+    }
+  });
 });
 
 onUnmounted(() => {
@@ -610,6 +623,7 @@ onUnmounted(() => {
   EventBus.off('player-name-set');
   EventBus.off('locked-area');
   EventBus.off('map-level-changed');
+  EventBus.off('lang-changed');
 });
 </script>
 

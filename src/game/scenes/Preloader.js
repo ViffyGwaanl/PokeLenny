@@ -2,6 +2,7 @@ import { Scene } from 'phaser';
 import guestDataManager from '../GuestData';
 import { EventBus } from '../EventBus';
 import { AUDIO_TRACKS, MENU_LOGO_PATH } from '../assets';
+import { getLanguage } from '../../i18n.js';
 
 export class Preloader extends Scene
 {
@@ -60,8 +61,10 @@ export class Preloader extends Scene
         this.load.audio(AUDIO_TRACKS.menu.key, AUDIO_TRACKS.menu.path);
         this.load.audio(AUDIO_TRACKS.overworld.key, AUDIO_TRACKS.overworld.path);
 
-        // Load questions.json
-        this.load.json('questions', 'questions.json');
+        // Load questions.json (language-aware)
+        const questionsLang = getLanguage();
+        const questionsFile = questionsLang === 'zh' ? 'assets/questions-zh.json' : 'assets/questions.json';
+        this.load.json('questions', questionsFile);
 
         // Additional maps - load locally when available
         // World 2 (Desert) - alternates with World 1 (Tuxemon)

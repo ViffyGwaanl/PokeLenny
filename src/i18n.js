@@ -29,4 +29,8 @@ export function setLanguage(lang) {
   i18n.global.locale.value = lang;
   localStorage.setItem('lennyrpg-lang', lang);
   document.documentElement.lang = lang;
+  // Notify game scenes of language change
+  import('./game/EventBus.js').then(({ EventBus }) => {
+    EventBus.emit('lang-changed', lang);
+  });
 }
