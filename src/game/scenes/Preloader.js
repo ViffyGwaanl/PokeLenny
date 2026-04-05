@@ -63,7 +63,7 @@ export class Preloader extends Scene
 
         // Load questions.json (language-aware)
         const questionsLang = getLanguage();
-        const questionsFile = questionsLang === 'zh' ? 'assets/questions-zh.json' : 'assets/questions.json';
+        const questionsFile = questionsLang === 'zh' ? 'questions-zh.json' : 'questions.json';
         this.load.json('questions', questionsFile);
 
         // Additional maps - load locally when available
