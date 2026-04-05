@@ -30,9 +30,9 @@
       <!-- Instructions footer -->
       <div class="dialog-footer">
         <div class="instruction-text">
-          <span class="key-prompt">SPACE</span> to battle
+          <span class="key-prompt">SPACE</span> {{ t('encounter.battleAction') }}
           <span class="divider">•</span>
-          Walk away to cancel
+          {{ t('encounter.cancelPrompt') }}
         </div>
         <div class="continue-arrow" v-if="!isTyping">▼</div>
       </div>
@@ -44,6 +44,8 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { getGuestTitle } from '../game/GuestTitles.js';
 import { getGuestAvatarAssetPath } from '../game/assets';
+import { useI18n } from 'vue-i18n';
+const { t, tm } = useI18n();
 
 const props = defineProps({
   isActive: Boolean,
@@ -61,45 +63,6 @@ const guestTitle = computed(() => {
   return getGuestTitle(props.npcData.name);
 });
 
-// Random encounter messages
-const encounterMessages = [
-  "wants to quiz you!",
-  "has a question for you!",
-  "is ready for a trivia round!",
-  "would like to test your knowledge!",
-  "is looking for a sparring partner!",
-  "waves you over!",
-  "spotted you and smiles!",
-  "wants to talk product!",
-  "is up for a quick challenge!",
-  "invites you to a knowledge duel!",
-  "wants to compare notes!",
-  "has a 3-question challenge!",
-  "is eager to share ideas!",
-  "is ready to learn together!",
-  "wants to see what you know!",
-  "is excited to play!",
-  "has a quick prompt for you!",
-  "would love your take on this!",
-  "is hosting a mini quiz!",
-  "is curious what you'd choose!",
-  "is ready to brainstorm!",
-  "brought a fresh perspective!",
-  "is ready for a friendly match!",
-  "has a new scenario to explore!",
-  "is ready to swap strategies!",
-  "has a few insights to test!",
-  "has a challenge worth sharing!",
-  "is ready for round one!",
-  "has a short quiz queued up!",
-  "is ready to test ideas!",
-  "wants your best answer!",
-  "is ready to hear your reasoning!",
-  "has a question from the podcast!",
-  "is ready for a quick round!",
-  "would like your opinion!",
-  "is ready to explore an idea!"
-];
 
 const displayedMessage = ref('');
 const isTyping = ref(false);
@@ -112,8 +75,8 @@ function getNpcAvatarPath(guestName) {
 
 // Generate random message
 function getRandomMessage() {
-  const randomMsg = encounterMessages[Math.floor(Math.random() * encounterMessages.length)];
-  return `${randomMsg}`;
+  const messages = tm('encounter.messages');
+  return messages[Math.floor(Math.random() * messages.length)];
 }
 
 // Typewriter effect
