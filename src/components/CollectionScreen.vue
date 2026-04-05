@@ -1,22 +1,22 @@
 <template>
   <div class="collection-screen" v-if="isActive">
     <div class="collection-header">
-      <h1 class="collection-title">LennyRPG Collection</h1>
+      <h1 class="collection-title">{{ t('collection.title') }}</h1>
       <p class="collection-progress">
-        {{ capturedCount }} / {{ totalGuests }} Captured
+        {{ t('collection.progress', { captured: capturedCount, total: totalGuests }) }}
       </p>
-      <button class="close-btn" @click="$emit('close')">✕</button>
+      <button class="close-btn" @click="$emit('close')">{{ t('collection.close') }}</button>
     </div>
 
     <div class="pagination-controls">
       <button class="page-btn" @click="prevPage" :disabled="currentPage === 1">
-        ◀ Prev
+        {{ t('collection.prev') }}
       </button>
       <span class="page-info">
-        Page {{ currentPage }} / {{ totalPages }}
+        {{ t('collection.page', { current: currentPage, total: totalPages }) }}
       </span>
       <button class="page-btn" @click="nextPage" :disabled="currentPage === totalPages">
-        Next ▶
+        {{ t('collection.next') }}
       </button>
     </div>
 
@@ -58,13 +58,13 @@
         <p class="detail-number">#{{ indexForSelected }}</p>
         <div class="detail-info">
           <div class="detail-row">
-            <span class="detail-label">Episode:</span>
+            <span class="detail-label">{{ t('collection.episode') }}</span>
             <span class="detail-value">{{ selectedGuest.episode }}</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">Difficulty:</span>
+            <span class="detail-label">{{ t('collection.difficulty') }}</span>
             <span class="detail-value" :class="'difficulty-' + selectedGuest.difficulty.toLowerCase()">
-              {{ selectedGuest.difficulty }}
+              {{ t('difficulty.' + (selectedGuest.difficulty || 'easy').toLowerCase()) }}
             </span>
           </div>
         </div>
@@ -76,6 +76,8 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { getGuestAvatarAssetPath } from '../game/assets';
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 
 const props = defineProps({
   isActive: Boolean,
