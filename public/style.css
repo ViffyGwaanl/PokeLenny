@@ -1,48 +1,62 @@
+@font-face {
+  font-family: 'Zpix';
+  src: url('/assets/fonts/zpix.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --cjk-font: 'Zpix', monospace;
+}
+
+body.zh-system-font {
+  --cjk-font: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+
+/* Global font override: inject CJK font fallback for all elements.
+   Chinese characters fall back to var(--cjk-font) since Press Start 2P has no CJK glyphs.
+   English characters always use Press Start 2P. */
+html body * {
+  font-family: 'Press Start 2P', var(--cjk-font), monospace, sans-serif !important;
+}
+
 body {
-    margin: 0;
-    padding: 0;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #000000; 
-    font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #000000;
 }
 
 #app {
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.spritePosition {
-    margin: 10px 0 0 10px;
-    font-size: 0.8em;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .button {
-    width: 140px;
-    margin: 10px;
-    padding: 10px;
-    background-color: #000000;
-    color: rgba(255, 255, 255, 0.87);
-    border: 1px solid rgba(255, 255, 255, 0.87);
-    cursor: pointer;
-    transition: all 0.3s;
+  width: 140px;
+  margin: 10px;
+  padding: 10px;
+  background-color: #000000;
+  color: rgba(255, 255, 255, 0.87);
+  border: 1px solid rgba(255, 255, 255, 0.87);
+  cursor: pointer;
+  transition: all 0.3s;
+}
 
-    &:hover {
-        border: 1px solid #0ec3c9;
-        color: #0ec3c9;
-    }
+.button:hover {
+  border: 1px solid #0ec3c9;
+  color: #0ec3c9;
+}
 
-    &:active {
-        background-color: #0ec3c9;
-    }
+.button:active {
+  background-color: #0ec3c9;
+}
 
-    /* Disabled styles */
-    &:disabled {
-        cursor: not-allowed;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: rgba(255, 255, 255, 0.3);
-    }
+.button:disabled {
+  cursor: not-allowed;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.3);
 }
