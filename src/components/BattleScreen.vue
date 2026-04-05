@@ -6,7 +6,7 @@
     <div class="battle-background"></div>
 
     <!-- Exit button -->
-    <button class="exit-battle-btn" @click="closeBattle" title="Run away">
+    <button class="exit-battle-btn" @click="closeBattle" :title="t('battle.runAway')">
       <span class="exit-icon">✕</span>
     </button>
 
@@ -16,7 +16,7 @@
       <div class="opponent-area">
         <!-- Opponent HP Bar (floats above) -->
         <div class="hp-display opponent-hp">
-          <span v-if="isBossBattle" class="boss-badge">BOSS</span>
+          <span v-if="isBossBattle" class="boss-badge">{{ t('battle.boss') }}</span>
           <div class="hp-header">
             <div class="guest-info">
               <span class="name-text">{{ battleData.guest.name }}</span>
@@ -25,7 +25,7 @@
             <span v-if="!isBossBattle" class="level-badge">Lv{{ opponentLevel }}</span>
           </div>
           <div class="hp-bar-container">
-            <div class="hp-label-small">HP</div>
+            <div class="hp-label-small">{{ t('stats.hp') }}</div>
             <div class="hp-bar-track">
               <div class="hp-bar-fill" :class="guestHPClass" :style="{ width: guestHPPercent + '%' }"></div>
             </div>
@@ -38,7 +38,7 @@
           :key="xpDeltaKey"
           class="xp-float"
         >
-          +{{ xpDelta }} XP
+          {{ t('battle.xpFloat', { n: xpDelta }) }}
         </div>
 
         <!-- Opponent Sprite -->
@@ -73,7 +73,7 @@
             <span class="level-badge">Lv{{ playerLevel }}</span>
           </div>
           <div class="hp-bar-container">
-            <div class="hp-label-small">HP</div>
+            <div class="hp-label-small">{{ t('stats.hp') }}</div>
             <div class="hp-bar-track">
               <div class="hp-bar-fill" :class="playerHPClass" :style="{ width: playerHPPercent + '%' }"></div>
             </div>
@@ -100,11 +100,11 @@
             <div class="q-header">
               <span class="q-num">Q{{ currentQuestionIndex + 1 }}/{{ battleData.questions?.length || 1 }}</span>
               <span class="diff-badge">{{ currentQuestion.difficulty || battleData.guest.difficulty || 'Med' }}</span>
-              <span v-if="currentQuestion.isBonus" class="bonus-badge">Bonus</span>
+              <span v-if="currentQuestion.isBonus" class="bonus-badge">{{ t('battle.bonus') }}</span>
             </div>
             <div class="q-text">{{ currentQuestion.prompt }}</div>
             <div class="controls">
-              <span class="key">↑↓</span> <span class="key">ENTER</span>
+              <span class="key">{{ t('battle.arrowKeys') }}</span> <span class="key">{{ t('battle.enter') }}</span>
             </div>
           </div>
 
@@ -127,11 +127,11 @@
         <div v-if="answered" class="feedback-display" @click="nextQuestion">
           <div class="result-bar" :class="{ 'correct': isCorrect, 'wrong': !isCorrect }">
             <span class="icon">{{ isCorrect ? '✓' : '✗' }}</span>
-            <span class="label">{{ isCorrect ? 'CORRECT!' : 'WRONG!' }}</span>
+            <span class="label">{{ isCorrect ? t('battle.correct') : t('battle.wrong') }}</span>
           </div>
           <p v-if="currentQuestion.explanation" class="explain-text">{{ currentQuestion.explanation }}</p>
           <div class="continue-bar">
-            <span class="key">ENTER</span> {{ currentQuestionIndex < (battleStats.totalQuestions - 1) ? 'Next' : 'Finish' }} ▼
+            <span class="key">{{ t('battle.enter') }}</span> {{ currentQuestionIndex < (battleStats.totalQuestions - 1) ? t('battle.next') : t('battle.finish') }} ▼
           </div>
         </div>
       </div>
@@ -153,9 +153,11 @@
 
 <script setup>
 import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Icon } from '@iconify/vue';
 import user from '@iconify/icons-pixelarticons/user';
 import BattleResult from './BattleResult.vue';
+const { t } = useI18n();
 import { useBattleState } from './battle/useBattleState';
 
 const props = defineProps({
