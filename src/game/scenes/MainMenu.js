@@ -1,6 +1,7 @@
 import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
 import gameState from '../GameState';
+import { t } from '../../i18n.js';
 
 export class MainMenu extends Scene
 {
@@ -141,7 +142,7 @@ export class MainMenu extends Scene
         });
 
         // Info text - warm golden color matching logo (reduced sizes)
-        this.add.text(this.scale.width / 2, 250, 'CAPTURE LENNY’S PODCAST GUESTS', {
+        this.add.text(this.scale.width / 2, 250, t(‘mainMenu.tagline’), {
             fontFamily: '"Press Start 2P"',
             fontSize: '16px',
             color: '#FFE066', // Warm yellow from logo
@@ -150,7 +151,7 @@ export class MainMenu extends Scene
             strokeThickness: 4
         }).setOrigin(0.5);
 
-        this.add.text(this.scale.width / 2, 280, 'Prove your product knowledge. Win battles. Capture guests.', {
+        this.add.text(this.scale.width / 2, 280, t('mainMenu.subtitle'), {
             fontFamily: '"Press Start 2P"',
             fontSize: '13px',
             color: '#FFFFFF',
@@ -160,7 +161,7 @@ export class MainMenu extends Scene
         }).setOrigin(0.5);
 
         // Name input label - bright green matching logo
-        this.add.text(this.scale.width / 2, 345, 'ENTER YOUR NAME:', {
+        this.add.text(this.scale.width / 2, 345, t('mainMenu.enterName'), {
             fontFamily: '"Press Start 2P"',
             fontSize: '12px',
             color: '#FFD700', // Gold
@@ -201,7 +202,7 @@ export class MainMenu extends Scene
         const newGameButton = this.add.rectangle(this.scale.width / 2, buttonY, buttonWidth, buttonHeight, 0x000000, 0)
             .setInteractive({ useHandCursor: true });
 
-        const newGameText = this.add.text(this.scale.width / 2, buttonY, 'START GAME', {
+        const newGameText = this.add.text(this.scale.width / 2, buttonY, t('mainMenu.startGame'), {
             fontFamily: '"Press Start 2P"',
             fontSize: '18px',
             color: '#FFFFFF',
@@ -238,7 +239,7 @@ export class MainMenu extends Scene
         });
 
         // Version text - properly separated below button
-        this.add.text(this.scale.width / 2, 610, 'v0.5 • BUILT WITH PHASER 3', {
+        this.add.text(this.scale.width / 2, 610, t('mainMenu.version'), {
             fontFamily: '"Press Start 2P"',
             fontSize: '8px',
             color: 'rgba(255, 255, 255, 0.6)',
