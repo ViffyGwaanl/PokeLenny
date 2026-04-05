@@ -10,40 +10,40 @@
       <Icon class="game-over-icon" :icon="heart" />
 
       <!-- Game Over Message -->
-      <h1 class="game-over-title">Game Over</h1>
-      <p class="game-over-subtitle">You ran out of HP!</p>
+      <h1 class="game-over-title">{{ t('gameOver.title') }}</h1>
+      <p class="game-over-subtitle">{{ t('gameOver.subtitle') }}</p>
 
       <!-- Stats Grid (matching LevelComplete style) -->
       <div class="stats-grid">
         <div class="stat-item">
           <div class="stat-value">{{ guestsCaptured }}</div>
-          <div class="stat-label">Guests Captured</div>
+          <div class="stat-label">{{ t('gameOver.guestsCaptured') }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ questionsAnswered }}</div>
-          <div class="stat-label">Questions Answered</div>
+          <div class="stat-label">{{ t('gameOver.questionsAnswered') }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ correctAnswers }}</div>
-          <div class="stat-label">Correct Answers</div>
+          <div class="stat-label">{{ t('gameOver.correctAnswers') }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ wrongAnswers }}</div>
-          <div class="stat-label">Wrong Answers</div>
+          <div class="stat-label">{{ t('gameOver.wrongAnswers') }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ accuracy }}%</div>
-          <div class="stat-label">Accuracy</div>
+          <div class="stat-label">{{ t('gameOver.accuracy') }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ totalXp }}</div>
-          <div class="stat-label">Total XP</div>
+          <div class="stat-label">{{ t('gameOver.totalXp') }}</div>
         </div>
       </div>
 
       <!-- Encouragement Message -->
       <p class="encouragement">
-        Don't give up! Try again and meet more guests!
+        {{ t('gameOver.encouragement') }}
         <Icon class="inline-icon" :icon="radioOn" />
       </p>
 
@@ -51,11 +51,11 @@
       <div class="action-buttons">
         <button class="share-button primary" @click="handleShare">
           <Icon class="btn-icon" :icon="share" />
-          Share Results
+          {{ t('gameOver.share') }}
         </button>
         <button class="restart-button secondary" @click="handleRestart">
           <Icon class="btn-icon" :icon="reload" />
-          Try Again
+          {{ t('gameOver.tryAgain') }}
         </button>
       </div>
     </div>
@@ -68,6 +68,8 @@ import heart from '@iconify/icons-pixelarticons/heart';
 import radioOn from '@iconify/icons-pixelarticons/radio-on';
 import reload from '@iconify/icons-pixelarticons/reload';
 import share from '@iconify/icons-pixelarticons/upload';
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 const props = defineProps({
   show: {
     type: Boolean,
