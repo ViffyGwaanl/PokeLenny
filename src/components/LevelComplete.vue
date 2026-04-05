@@ -4,14 +4,14 @@
       <div class="level-header">
         <Icon class="trophy-icon" :icon="trophy" />
         <div class="level-header-text">
-          <h1 class="level-title">LEVEL UP!</h1>
-          <p class="level-subtitle">Map {{ currentLevel }} Unlocked</p>
+          <h1 class="level-title">{{ t('levelComplete.title') }}</h1>
+          <p class="level-subtitle">{{ t('levelComplete.mapUnlocked', { n: currentLevel }) }}</p>
         </div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-item full">
-          <div class="stat-label">New opponents unlocked</div>
+          <div class="stat-label">{{ t('levelComplete.newOpponents') }}</div>
           <div class="stat-value small">
             +{{ unlockedOpponents.length }}
           </div>
@@ -20,15 +20,15 @@
           </div>
         </div>
         <div class="stat-item full">
-          <div class="stat-label">XP per correct answer</div>
+          <div class="stat-label">{{ t('levelComplete.xpPerCorrect') }}</div>
           <div class="stat-value">{{ oldXpPerCorrect }} → {{ newXpPerCorrect }}</div>
-          <div class="stat-list">Each correct answer now gives more XP.</div>
+          <div class="stat-list">{{ t('levelComplete.xpNote') }}</div>
         </div>
       </div>
 
       <button class="continue-button" @click="handleContinue">
         <Icon class="btn-icon" :icon="trophy" />
-        Continue
+        {{ t('levelComplete.continue') }}
       </button>
     </div>
   </div>
@@ -38,6 +38,9 @@
 import { Icon } from '@iconify/vue';
 import trophy from '@iconify/icons-pixelarticons/trophy';
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const props = defineProps({
   show: {
