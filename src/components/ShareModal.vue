@@ -7,8 +7,8 @@
         <button class="card-close-btn export-exclude" @click="closeModal">×</button>
         <!-- Header -->
         <div class="card-header">
-          <h2 class="card-title">LennyRPG</h2>
-          <p class="card-subtitle">Trainer Card</p>
+          <h2 class="card-title">{{ t('share.title') }}</h2>
+          <p class="card-subtitle">{{ t('share.subtitle') }}</p>
         </div>
 
         <!-- Horizontal Content Grid -->
@@ -20,7 +20,7 @@
               <div class="player-avatar">{{ playerName.charAt(0).toUpperCase() }}</div>
               <div class="player-info">
                 <h3 class="player-name">{{ playerName }}</h3>
-                <p class="player-level">Level {{ stats.level }} Trainer</p>
+                <p class="player-level">{{ t('share.trainer', { n: stats.level }) }}</p>
               </div>
             </div>
 
@@ -28,22 +28,22 @@
             <div class="stats-grid">
               <div class="stat-card">
                 <Icon class="stat-icon" :icon="zap" />
-                <div class="stat-label">XP</div>
+                <div class="stat-label">{{ t('share.xp') }}</div>
                 <div class="stat-value">{{ stats.xp }}</div>
               </div>
               <div class="stat-card">
                 <Icon class="stat-icon" :icon="bullseye" />
-                <div class="stat-label">Accuracy</div>
+                <div class="stat-label">{{ t('share.accuracy') }}</div>
                 <div class="stat-value">{{ accuracy }}%</div>
               </div>
               <div class="stat-card">
                 <Icon class="stat-icon" :icon="trophy" />
-                <div class="stat-label">Battles</div>
+                <div class="stat-label">{{ t('share.battles') }}</div>
                 <div class="stat-value">{{ stats.totalBattles }}</div>
               </div>
               <div class="stat-card">
                 <Icon class="stat-icon" :icon="map" />
-                <div class="stat-label">Maps Unlocked</div>
+                <div class="stat-label">{{ t('share.mapsUnlocked') }}</div>
                 <div class="stat-value">{{ stats.level }}</div>
               </div>
             </div>
@@ -53,12 +53,12 @@
               <div class="answer-stat correct">
                 <Icon class="answer-icon" :icon="check" />
                 <span class="answer-count">{{ stats.rightAnswers }}</span>
-                <span class="answer-label">Correct</span>
+                <span class="answer-label">{{ t('share.correct') }}</span>
               </div>
               <div class="answer-stat incorrect">
                 <Icon class="answer-icon" :icon="close" />
                 <span class="answer-count">{{ stats.wrongAnswers }}</span>
-                <span class="answer-label">Wrong</span>
+                <span class="answer-label">{{ t('share.wrong') }}</span>
               </div>
             </div>
           </div>
@@ -66,7 +66,7 @@
           <!-- Right Column: Captured Guests -->
           <div class="right-column">
             <div class="captured-section">
-              <h4 class="section-title">Captured Guests ({{ capturedCount }}/{{ totalGuests }})</h4>
+              <h4 class="section-title">{{ t('share.capturedTitle', { n: capturedCount, total: totalGuests }) }}</h4>
               <div class="captured-grid">
                 <div
                   v-for="guest in capturedGuests"
@@ -85,7 +85,7 @@
                   <p class="guest-name">{{ guest.name }}</p>
                 </div>
                 <div v-if="capturedCount === 0" class="no-captures">
-                  No guests captured yet!
+                  {{ t('share.noCaptures') }}
                 </div>
               </div>
             </div>
@@ -94,7 +94,7 @@
 
         <!-- Footer -->
         <div class="card-footer">
-          <p class="footer-text">Play LennyRPG at www.lennyrpg.fun</p>
+          <p class="footer-text">{{ t('share.footer') }}</p>
         </div>
       </div>
 
@@ -104,11 +104,11 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
           </svg>
-          Share on LinkedIn
+          {{ t('share.linkedin') }}
         </button>
         <button class="action-btn download-btn" @click="downloadCard">
           <Icon class="action-icon" :icon="download" />
-          Download Card
+          {{ t('share.download') }}
         </button>
       </div>
     </div>
@@ -117,6 +117,7 @@
 
 <script setup>
 import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import html2canvas from 'html2canvas';
 import { Icon } from '@iconify/vue';
 import heart from '@iconify/icons-pixelarticons/heart';
@@ -139,6 +140,8 @@ const props = defineProps({
   totalGuests: Number,
   accuracy: Number
 });
+
+const { t } = useI18n();
 
 const emit = defineEmits(['close']);
 
