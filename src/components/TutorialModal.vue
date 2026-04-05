@@ -3,49 +3,49 @@
     <div class="tutorial-modal" @click.stop>
       <div class="tutorial-header">
         <Icon class="tutorial-icon" :icon="gamepad" />
-        <h2 class="tutorial-title">How to play?</h2>
+        <h2 class="tutorial-title">{{ t('tutorial.title') }}</h2>
       </div>
 
       <div class="tutorial-content">
         <div class="instruction-item">
           <div class="instruction-number">1</div>
           <div class="instruction-text">
-            <h3>Use Arrow keys or WASD to move</h3>
-            <p>Walk around the map to find podcast guests.</p>
+            <h3>{{ t('tutorial.step1Title') }}</h3>
+            <p>{{ t('tutorial.step1Desc') }}</p>
           </div>
         </div>
 
         <div class="instruction-item">
           <div class="instruction-number">2</div>
           <div class="instruction-text">
-            <h3>Press Space near a guest to battle</h3>
-            <p>Each battle has 3 questions. Answer correctly to capture the guest.</p>
+            <h3>{{ t('tutorial.step2Title') }}</h3>
+            <p>{{ t('tutorial.step2Desc') }}</p>
           </div>
         </div>
 
         <div class="instruction-item">
           <div class="instruction-number">3</div>
           <div class="instruction-text">
-            <h3>Earn XP to level up</h3>
-            <p>Leveling up unlocks new guests and new maps.</p>
+            <h3>{{ t('tutorial.step3Title') }}</h3>
+            <p>{{ t('tutorial.step3Desc') }}</p>
           </div>
         </div>
 
         <div class="instruction-item">
           <div class="instruction-number">4</div>
           <div class="instruction-text">
-            <h3>Show off your captures</h3>
-            <p>Hit C to view your Collection, and share your results whenever you want.</p>
+            <h3>{{ t('tutorial.step4Title') }}</h3>
+            <p>{{ t('tutorial.step4Desc') }}</p>
           </div>
         </div>
       </div>
 
       <button class="start-button" @click="handleClose">
         <Icon class="btn-icon" :icon="bullseye" />
-        Start playing
+        {{ t('tutorial.start') }}
       </button>
 
-      <p class="skip-hint">Click anywhere to skip</p>
+      <p class="skip-hint">{{ t('tutorial.skip') }}</p>
     </div>
   </div>
 </template>
@@ -54,6 +54,10 @@
 import { Icon } from '@iconify/vue';
 import gamepad from '@iconify/icons-pixelarticons/gamepad';
 import bullseye from '@iconify/icons-pixelarticons/bullseye';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
 const props = defineProps({
   show: {
     type: Boolean,
