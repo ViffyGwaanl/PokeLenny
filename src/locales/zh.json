@@ -1,1 +1,213 @@
-{}
+{
+  "header": {
+    "title": "LennyRPG",
+    "slogan": "全部收服！"
+  },
+  "stats": {
+    "level": "等级 {n}",
+    "hp": "血量",
+    "captured": "已收服",
+    "map": "地图 {n}",
+    "xp": "经验"
+  },
+  "nav": {
+    "collection": "图鉴",
+    "leaderboard": "排行榜",
+    "share": "分享成绩",
+    "mute": "静音",
+    "unmute": "开声",
+    "settings": "设置",
+    "menu": "菜单"
+  },
+  "howToPlay": {
+    "title": "操作说明：",
+    "move": "方向键或WASD移动",
+    "battle": "靠近嘉宾发起对战",
+    "collection": "按C查看图鉴"
+  },
+  "about": {
+    "title": "关于此游戏：",
+    "inspiredBy": "灵感来自",
+    "podcast": "Lenny的播客节目",
+    "madeBy": "作者",
+    "contribute": "在Github上贡献",
+    "disclaimer": "非官方粉丝作品，与官方无关，部分图像由AI生成。"
+  },
+  "orientation": {
+    "title": "建议在电脑上游玩",
+    "message": "LennyRPG为桌面端设计，建议在电脑上获得最佳体验。",
+    "link": "探索Lenny的播客 →"
+  },
+  "lockedArea": {
+    "title": "区域锁定",
+    "defaultMessage": "区域已锁定 — 升级后可继续",
+    "ok": "确定"
+  },
+  "battle": {
+    "runAway": "逃跑",
+    "boss": "首领",
+    "correct": "正确！",
+    "wrong": "错误！",
+    "next": "下一题",
+    "finish": "完成",
+    "bonus": "奖励",
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难",
+    "enter": "回车",
+    "arrowKeys": "↑↓",
+    "xpFloat": "+{n} 经验",
+    "hpFloat": "{n} 血量"
+  },
+  "result": {
+    "victory": "胜利！",
+    "defeat": "失败",
+    "captured": "你收服了 {name}！",
+    "lost": "你输给了 {name}！",
+    "questionsAnswered": "回答题数：",
+    "correctAnswers": "答对题数：",
+    "wrongAnswers": "答错题数：",
+    "accuracy": "正确率：",
+    "totalXp": "总经验：",
+    "xpGained": "获得经验：",
+    "perfectBattle": "⭐ 完美对战！血量 +{n} ⭐",
+    "tryAgain": "再试一次",
+    "continue": "继续",
+    "return": "返回",
+    "learnMore": "收听原期节目",
+    "keyHint": "← → 方向键选择 | 回车确认"
+  },
+  "collection": {
+    "title": "LennyRPG 图鉴",
+    "progress": "{captured} / {total} 已收服",
+    "close": "✕",
+    "prev": "◀ 上一页",
+    "next": "下一页 ▶",
+    "page": "第 {current} / {total} 页",
+    "episode": "期数：",
+    "difficulty": "难度："
+  },
+  "difficulty": {
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难"
+  },
+  "encounter": {
+    "messages": [
+      "想考考你！",
+      "有问题要问你！",
+      "准备好答题了！",
+      "想测试你的知识！",
+      "在找切磋对象！",
+      "向你招手！",
+      "发现你并微笑！",
+      "想聊聊产品！",
+      "来一场快速挑战！",
+      "邀你参加知识对决！",
+      "想交流心得！",
+      "带来三道挑战题！",
+      "迫不及待分享想法！",
+      "准备一起学习！",
+      "想看看你知道多少！",
+      "兴奋地要玩！",
+      "有个快速提问！",
+      "想听听你的看法！",
+      "主持一场小测验！",
+      "好奇你会怎么选！",
+      "准备好头脑风暴！",
+      "带来了新思路！",
+      "准备好一场友谊赛！",
+      "有新场景要探讨！",
+      "准备交流策略！",
+      "有几个洞察想测试！",
+      "有道值得分享的挑战！",
+      "准备好第一轮了！",
+      "排好了一套小测验！",
+      "准备好检验想法！",
+      "想要你最好的答案！",
+      "准备听你的推理！",
+      "有道来自播客的问题！",
+      "准备好快速答题！",
+      "想听听你的意见！",
+      "准备好探索一个想法！"
+    ],
+    "battleAction": "对战",
+    "cancelPrompt": "走开即取消"
+  },
+  "gameOver": {
+    "title": "游戏结束",
+    "subtitle": "血量耗尽！",
+    "guestsCaptured": "收服嘉宾",
+    "questionsAnswered": "回答题数",
+    "correctAnswers": "答对题数",
+    "wrongAnswers": "答错题数",
+    "accuracy": "正确率",
+    "totalXp": "总经验",
+    "encouragement": "别放弃！再试一次，认识更多嘉宾！",
+    "share": "分享成绩",
+    "tryAgain": "再试一次"
+  },
+  "tutorial": {
+    "title": "如何游玩？",
+    "step1Title": "使用方向键或WASD移动",
+    "step1Desc": "在地图上走动，寻找播客嘉宾。",
+    "step2Title": "靠近嘉宾按空格键对战",
+    "step2Desc": "每场对战有3道题。答对即可收服嘉宾。",
+    "step3Title": "获得经验值升级",
+    "step3Desc": "升级后可解锁新嘉宾和新地图。",
+    "step4Title": "展示你的收服成果",
+    "step4Desc": "按C查看图鉴，随时分享你的成绩。",
+    "start": "开始游玩",
+    "skip": "点击任意处跳过"
+  },
+  "leaderboard": {
+    "title": "名人堂",
+    "close": "✕",
+    "you": "你",
+    "xp": "经验",
+    "captured": "收服",
+    "correct": "答对",
+    "wrong": "答错",
+    "refresh": "刷新",
+    "loading": "加载排行榜中..."
+  },
+  "levelComplete": {
+    "title": "升级了！",
+    "mapUnlocked": "地图 {n} 已解锁",
+    "newOpponents": "新对手已解锁",
+    "xpPerCorrect": "每题正确经验",
+    "xpNote": "每道正确答案现在给予更多经验。",
+    "continue": "继续"
+  },
+  "share": {
+    "title": "LennyRPG",
+    "subtitle": "训练师卡片",
+    "trainer": "等级 {n} 训练师",
+    "xp": "经验",
+    "accuracy": "正确率",
+    "battles": "对战次数",
+    "mapsUnlocked": "解锁地图",
+    "correct": "答对",
+    "wrong": "答错",
+    "capturedTitle": "已收服嘉宾（{n}/{total}）",
+    "noCaptures": "还没有收服任何嘉宾！",
+    "footer": "在 www.lennyrpg.fun 游玩 LennyRPG",
+    "linkedin": "分享到LinkedIn",
+    "download": "下载卡片"
+  },
+  "mainMenu": {
+    "tagline": "收服LENNY的播客嘉宾",
+    "subtitle": "展示你的产品知识。赢得对战。收服嘉宾。",
+    "enterName": "输入你的名字：",
+    "startGame": "开始游戏",
+    "version": "v0.5 • 基于PHASER 3构建"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "chineseFont": "中文字体",
+    "pixelFont": "像素风（Zpix）",
+    "systemFont": "系统字体",
+    "close": "✕"
+  }
+}
