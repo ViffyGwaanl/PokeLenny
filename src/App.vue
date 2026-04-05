@@ -639,7 +639,7 @@ onUnmounted(() => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          {{ t(‘orientation.link’) }}
+          {{ t('orientation.link') }}
         </a>
       </div>
     </div>
@@ -710,10 +710,10 @@ onUnmounted(() => {
           <div class="credits-content">
             <div class="credits-line credits-inspiration">
               <span>{{ t('about.inspiredBy') }}</span>
-              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-avatar-link" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">
+              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-avatar-link" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny's Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">
                 <img class="credits-avatar" src="/assets/favicon.png" alt="Lenny avatar" />
               </a>
-              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">{{ t(‘about.podcast’) }}</a>
+              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny's Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">{{ t('about.podcast') }}</a>
             </div>
             <div class="credits-line credits-row">
               <span>{{ t('about.madeBy') }} <a href="https://benshih.design" target="_blank" rel="noopener noreferrer" class="credits-link">Ben Shih</a></span>
@@ -819,10 +819,10 @@ onUnmounted(() => {
           <div class="credits-content">
             <div class="credits-line credits-inspiration">
               <span>{{ t('about.inspiredBy') }}</span>
-              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-avatar-link" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">
+              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-avatar-link" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny's Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">
                 <img class="credits-avatar" src="/assets/favicon.png" alt="Lenny avatar" />
               </a>
-              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">{{ t(‘about.podcast’) }}</a>
+              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny's Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">{{ t('about.podcast') }}</a>
             </div>
             <div class="credits-line credits-row">
               <span>{{ t('about.madeBy') }} <a href="https://benshih.design" target="_blank" rel="noopener noreferrer" class="credits-link">Ben Shih</a></span>
