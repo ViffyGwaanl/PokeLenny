@@ -4,9 +4,9 @@
       <div class="leaderboard-header">
         <h3 class="leaderboard-title">
           <Icon class="title-icon" :icon="trophy" />
-          Hall of Fame
+          {{ t('leaderboard.title') }}
         </h3>
-        <button class="close-modal-btn" @click="handleClose">✕</button>
+        <button class="close-modal-btn" @click="handleClose">{{ t('leaderboard.close') }}</button>
       </div>
 
     <div class="leaderboard-content" v-if="!loading">
@@ -34,12 +34,12 @@
               #{{ getRank(index) }}
             </span>
           </div>
-          <span v-if="player.isCurrentPlayer" class="current-badge">YOU</span>
+          <span v-if="player.isCurrentPlayer" class="current-badge">{{ t('leaderboard.you') }}</span>
           <div class="player-info">
             <div class="player-name">{{ player.name }}</div>
             <div class="player-stats">
               <span class="stat stat-level">Lv.{{ player.level }}</span>
-              <span class="stat stat-xp"><Icon class="stat-icon" :icon="zap" /> XP {{ player.xp }}</span>
+              <span class="stat stat-xp"><Icon class="stat-icon" :icon="zap" /> {{ t('leaderboard.xp') }} {{ player.xp }}</span>
               <span class="stat stat-caught"><Icon class="stat-icon" :icon="users" /> {{ player.captured }}/{{ player.total }}</span>
               <span class="stat stat-correct"><Icon class="stat-icon" :icon="check" /> {{ player.correct }}</span>
               <span class="stat stat-wrong"><Icon class="stat-icon" :icon="close" /> {{ player.wrong }}</span>
@@ -78,7 +78,7 @@
 
       <button class="refresh-btn" @click="handleRefresh" :disabled="loading">
         <Icon :class="['refresh-icon', { spinning: loading }]" :icon="loading ? loader : reload" />
-        Refresh
+        {{ t('leaderboard.refresh') }}
       </button>
     </div>
 
@@ -86,7 +86,7 @@
       <div class="loading-spinner">
         <Icon class="loading-icon" :icon="loader" />
       </div>
-      <p>Loading leaderboard...</p>
+      <p>{{ t('leaderboard.loading') }}</p>
     </div>
     </div>
   </div>
@@ -94,6 +94,7 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Icon } from '@iconify/vue';
 import trophy from '@iconify/icons-pixelarticons/trophy';
 import reload from '@iconify/icons-pixelarticons/reload';
@@ -116,6 +117,8 @@ const props = defineProps({
     default: () => ({})
   }
 });
+
+const { t } = useI18n();
 
 const emit = defineEmits(['close', 'refresh']);
 
