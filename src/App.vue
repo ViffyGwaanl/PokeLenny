@@ -21,6 +21,9 @@ import { EventBus } from './game/EventBus';
 import guestDataManager from './game/GuestData';
 import { leaderboardService } from './services/supabase-leaderboard.js';
 import { getStageOpponents, STAGE_CONFIG, getTotalStages } from './game/StageConfig.js';
+import SettingsModal from './components/SettingsModal.vue';
+import { useI18n } from 'vue-i18n';
+import sliders from '@iconify/icons-pixelarticons/sliders';
 
 // Game state
 const phaserRef = ref();
@@ -33,6 +36,9 @@ const showGameOver = ref(false);
 const showTutorial = ref(false);
 const showLeaderboard = ref(false);
 const showMobileMenu = ref(false);
+
+const { t } = useI18n();
+const showSettings = ref(false);
 
 // Player data
 const playerName = ref('Player');
@@ -460,6 +466,13 @@ const handleDebugKeys = (event) => {
 };
 
 onMounted(() => {
+  // Apply saved font + language preference on mount
+  const savedFont = localStorage.getItem('lennyrpg-zh-font') || 'pixel';
+  const savedLang = localStorage.getItem('lennyrpg-lang') || '';
+  if (savedLang === 'zh' && savedFont === 'system') {
+    document.body.classList.add('zh-system-font');
+  }
+
   updateViewportFlags();
   window.addEventListener('resize', updateViewportFlags);
 
@@ -558,7 +571,7 @@ onMounted(() => {
 
   EventBus.on('open-collection', handleOpenCollection);
   EventBus.on('locked-area', ({ message }) => {
-    lockedModalMessage.value = message || 'Area locked — level up to continue';
+    lockedModalMessage.value = message || t('lockedArea.defaultMessage');
     showLockedModal.value = true;
   });
   EventBus.on('map-level-changed', ({ level, worldIndex }) => {
@@ -604,26 +617,24 @@ onUnmounted(() => {
   <div id="app" :class="{ 'mobile-view': isMobile, 'battle-active': showBattle }">
     <div v-if="isMobile && isPortrait" class="orientation-lock">
       <div class="orientation-card">
-        <div class="orientation-title">Best on desktop</div>
-        <div class="orientation-subtitle">
-          LennyRPG is designed for desktop play. For the best experience, continue on a computer.
-        </div>
+        <div class="orientation-title">{{ t('orientation.title') }}</div>
+        <div class="orientation-subtitle">{{ t('orientation.message') }}</div>
         <a
           class="orientation-link"
           href="https://www.lennysnewsletter.com/podcast"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Explore Lenny’s Podcast →
+          {{ t(‘orientation.link’) }}
         </a>
       </div>
     </div>
     <div v-if="showLockedModal" class="locked-overlay" @click="showLockedModal = false">
       <div class="locked-card" @click.stop>
-        <div class="locked-title">Area Locked</div>
+        <div class="locked-title">{{ t('lockedArea.title') }}</div>
         <div class="locked-message">{{ lockedModalMessage }}</div>
         <div class="locked-actions">
-          <button class="locked-btn" @click="showLockedModal = false">OK</button>
+          <button class="locked-btn" @click="showLockedModal = false">{{ t('lockedArea.ok') }}</button>
         </div>
       </div>
     </div>
@@ -639,69 +650,69 @@ onUnmounted(() => {
     <div v-if="showMobileMenu" class="mobile-menu-overlay" @click="toggleMobileMenu"></div>
     <div v-if="showMobileMenu" class="mobile-menu-panel">
       <div class="mobile-menu-header">
-        <div class="mobile-menu-title">Menu</div>
+        <div class="mobile-menu-title">{{ t('nav.menu') }}</div>
         <button class="mobile-menu-close" @click="toggleMobileMenu" aria-label="Close menu">✕</button>
       </div>
       <div class="mobile-menu-section">
         <div class="action-buttons mobile-actions">
           <button class="action-btn collection-btn" @click="handleOpenCollection">
             <Icon class="btn-icon" :icon="bookOpen" />
-            Collection
+            {{ t('nav.collection') }}
           </button>
           <button class="action-btn leaderboard-btn" @click="handleOpenLeaderboard">
             <Icon class="btn-icon" :icon="trophy" />
-            Leaderboard
+            {{ t('nav.leaderboard') }}
           </button>
           <button class="action-btn share-btn" @click="handleShareStats">
             <Icon class="btn-icon" :icon="upload" />
-            Share Stats
+            {{ t('nav.share') }}
           </button>
           <button class="action-btn mute-btn" @click="toggleMute" :title="isMuted ? 'Unmute' : 'Mute'">
             <Icon class="btn-icon" :icon="isMuted ? volumeX : volume" />
-            {{ isMuted ? 'Unmute' : 'Mute' }}
+            {{ isMuted ? t('nav.unmute') : t('nav.mute') }}
           </button>
         </div>
       </div>
       <div class="mobile-menu-section footer-container mobile-footer" style="width: 100%;">
         <div class="footer-column controls-column">
-          <div class="controls-title">How to Play:</div>
+          <div class="controls-title">{{ t('howToPlay.title') }}</div>
           <div class="controls-list">
             <div class="control-item">
               <Icon class="control-icon" :icon="keyboard" />
-              Arrow Keys or WASD to move
+              {{ t('howToPlay.move') }}
             </div>
             <div class="control-item">
               <Icon class="control-icon" :icon="message" />
-              Walk near guests to battle
+              {{ t('howToPlay.battle') }}
             </div>
             <div class="control-item">
               <Icon class="control-icon" :icon="bookOpen" />
-              Press C to view collection
+              {{ t('howToPlay.collection') }}
             </div>
           </div>
         </div>
         <div class="footer-column credits-column mobile-credits">
-          <div class="credits-title">About this game:</div>
+          <div class="credits-title">{{ t('about.title') }}</div>
           <div class="credits-content">
             <div class="credits-line credits-inspiration">
-              <span>Inspired by</span>
+              <span>{{ t('about.inspiredBy') }}</span>
               <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-avatar-link" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">
                 <img class="credits-avatar" src="/assets/favicon.png" alt="Lenny avatar" />
               </a>
-              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">Lenny’s Podcast episodes</a>
+              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">{{ t(‘about.podcast’) }}</a>
             </div>
             <div class="credits-line credits-row">
-              <span>Made by <a href="https://benshih.design" target="_blank" rel="noopener noreferrer" class="credits-link">Ben Shih</a></span>
+              <span>{{ t('about.madeBy') }} <a href="https://benshih.design" target="_blank" rel="noopener noreferrer" class="credits-link">Ben Shih</a></span>
               <span class="credits-separator">•</span>
               <a href="https://github.com/hbshih/PokeLenny" target="_blank" rel="noopener noreferrer" class="credits-github" title="Contribute on GitHub">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
-                Contribute on Github
+                {{ t('about.contribute') }}
               </a>
             </div>
             <div class="credits-line credits-disclaimer">
-              Unofficial fan project. Not affiliated. Some art is AI-generated.
+              {{ t('about.disclaimer') }}
             </div>
           </div>
         </div>
@@ -709,14 +720,14 @@ onUnmounted(() => {
     </div>
 
     <div class="game-header">
-      <h1 class="game-title">LennyRPG</h1>
-      <p class="game-subtitle">Catch 'Em All!</p>
+      <h1 class="game-title">{{ t('header.title') }}</h1>
+      <p class="game-subtitle">{{ t('header.slogan') }}</p>
     </div>
 
     <div class="game-wrapper">
       <div class="stats-bar" v-if="currentSceneName === 'Overworld' || !isMobile">
         <div class="stat-item level-stat">
-          <span class="stat-label">Level {{ playerStats.level }}</span>
+          <span class="stat-label">{{ t('stats.level', { n: playerStats.level }) }}</span>
           <div class="xp-bar-container">
             <div class="xp-bar" :style="{ width: xpProgressPercent + '%' }"></div>
           </div>
@@ -724,14 +735,14 @@ onUnmounted(() => {
           <span class="stat-value-small" v-else>{{ playerStats.xp }} XP</span>
         </div>
         <div class="stat-item hp-stat">
-          <span class="stat-label">HP</span>
+          <span class="stat-label">{{ t('stats.hp') }}</span>
           <div class="hp-bar-container">
             <div class="hp-bar" :style="{ width: (playerStats.hp / playerStats.maxHp * 100) + '%' }"></div>
           </div>
           <span class="stat-value">{{ playerStats.hp }}/{{ playerStats.maxHp }}</span>
         </div>
         <div class="stat-item collection-stat">
-          <span class="stat-label">Captured</span>
+          <span class="stat-label">{{ t('stats.captured') }}</span>
           <span class="stat-value">{{ capturedCount }}/{{ totalGuests }}</span>
         </div>
       </div>
@@ -742,26 +753,30 @@ onUnmounted(() => {
           class="map-indicator"
           v-if="currentSceneName === 'Overworld'"
         >
-          Map {{ currentMapInfo.level }}
+          {{ t('stats.map', { n: currentMapInfo.level }) }}
         </div>
       </div>
 
       <div class="action-buttons" v-if="currentSceneName === 'Overworld' || !isMobile">
         <button class="action-btn collection-btn" @click="handleOpenCollection">
           <Icon class="btn-icon" :icon="bookOpen" />
-          Collection
+          {{ t('nav.collection') }}
         </button>
         <button class="action-btn leaderboard-btn" @click="handleOpenLeaderboard">
           <Icon class="btn-icon" :icon="trophy" />
-          Leaderboard
+          {{ t('nav.leaderboard') }}
         </button>
         <button class="action-btn share-btn" @click="handleShareStats">
           <Icon class="btn-icon" :icon="upload" />
-          Share Stats
+          {{ t('nav.share') }}
         </button>
         <button class="action-btn mute-btn" @click="toggleMute" :title="isMuted ? 'Unmute' : 'Mute'">
           <Icon class="btn-icon" :icon="isMuted ? volumeX : volume" />
-          {{ isMuted ? 'Unmute' : 'Mute' }}
+          {{ isMuted ? t('nav.unmute') : t('nav.mute') }}
+        </button>
+        <button class="action-btn settings-btn" @click="showSettings = true">
+          <Icon class="btn-icon" :icon="sliders" />
+          {{ t('nav.settings') }}
         </button>
       </div>
     </div>
@@ -769,44 +784,44 @@ onUnmounted(() => {
     <div class="game-footer" v-if="currentSceneName === 'Overworld' || !isMobile">
       <div class="footer-container">
         <div class="footer-column controls-column">
-          <div class="controls-title">How to Play:</div>
+          <div class="controls-title">{{ t('howToPlay.title') }}</div>
           <div class="controls-list">
             <div class="control-item">
               <Icon class="control-icon" :icon="keyboard" />
-              Arrow Keys or WASD to move
+              {{ t('howToPlay.move') }}
             </div>
             <div class="control-item">
               <Icon class="control-icon" :icon="message" />
-              Walk near guests to battle
+              {{ t('howToPlay.battle') }}
             </div>
             <div class="control-item">
               <Icon class="control-icon" :icon="bookOpen" />
-              Press C to view collection
+              {{ t('howToPlay.collection') }}
             </div>
           </div>
         </div>
         <div class="footer-column credits-column">
-          <div class="credits-title">About this game:</div>
+          <div class="credits-title">{{ t('about.title') }}</div>
           <div class="credits-content">
             <div class="credits-line credits-inspiration">
-              <span>Inspired by</span>
+              <span>{{ t('about.inspiredBy') }}</span>
               <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-avatar-link" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">
                 <img class="credits-avatar" src="/assets/favicon.png" alt="Lenny avatar" />
               </a>
-              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">Lenny’s Podcast episodes</a>
+              <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer" class="credits-lenny" data-tooltip="LennyRPG is a small fan-made RPG inspired by Lenny’s Podcast. Huge thanks to Lenny for sharing conversations and transcripts that make learning from great product minds so accessible.">{{ t(‘about.podcast’) }}</a>
             </div>
             <div class="credits-line credits-row">
-              <span>Made by <a href="https://benshih.design" target="_blank" rel="noopener noreferrer" class="credits-link">Ben Shih</a></span>
+              <span>{{ t('about.madeBy') }} <a href="https://benshih.design" target="_blank" rel="noopener noreferrer" class="credits-link">Ben Shih</a></span>
               <span class="credits-separator">•</span>
               <a href="https://github.com/hbshih/PokeLenny" target="_blank" rel="noopener noreferrer" class="credits-github" title="Contribute on GitHub">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
-                Contribute on Github
+                {{ t('about.contribute') }}
               </a>
             </div>
             <div class="credits-line credits-disclaimer">
-              Unofficial fan project. Not affiliated. Some art is AI-generated.
+              {{ t('about.disclaimer') }}
             </div>
           </div>
         </div>
@@ -887,6 +902,11 @@ onUnmounted(() => {
         accuracy: accuracy
       }"
       @close="handleCloseLeaderboard"
+    />
+
+    <SettingsModal
+      :isActive="showSettings"
+      @close="showSettings = false"
     />
   </div>
 </template>
