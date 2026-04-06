@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.xctest/Contents/MacOS/PokeLennyDomainPackageTests'
+relocations:     []
+...

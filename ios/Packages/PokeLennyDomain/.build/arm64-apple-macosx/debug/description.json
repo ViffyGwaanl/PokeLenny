@@ -1,0 +1,657 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.xctest/Contents/MacOS/PokeLennyDomainPackageTests",
+      "packagePath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain",
+      "productName" : "PokeLennyDomainPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.PokeLennyDomain-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/sources",
+      "importPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/AppShellModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/SessionSnapshot.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "PokeLennyDomain",
+      "moduleOutputPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomain.swiftmodule",
+      "objects" : [
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels.swift.o",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/include/PokeLennyDomain-Swift.h",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "pokelennydomain"
+      ],
+      "outputFileMapPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomain.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/AppShellModels.swift",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/SessionSnapshot.swift"
+      ],
+      "tempsPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.PokeLennyDomainPackageTests-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/sources",
+      "importPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomainTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "PokeLennyDomainPackageTests",
+      "moduleOutputPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomainPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/include/PokeLennyDomainPackageTests-Swift.h",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "pokelennydomain"
+      ],
+      "outputFileMapPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomainPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.PokeLennyDomainTests-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/sources",
+      "importPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Tests/PokeLennyDomainTests/AppShellModelsTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomain.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "PokeLennyDomainTests",
+      "moduleOutputPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomainTests.swiftmodule",
+      "objects" : [
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/AppShellModelsTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "pokelennydomain"
+      ],
+      "outputFileMapPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/AppShellModelsTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules/PokeLennyDomainTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Tests/PokeLennyDomainTests/AppShellModelsTests.swift"
+      ],
+      "tempsPath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "PokeLennyDomain" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "PokeLennyDomain",
+      "-package-name",
+      "pokelennydomain",
+      "-c",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/AppShellModels.swift",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/SessionSnapshot.swift",
+      "-I",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/include/PokeLennyDomain-Swift.h",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "pokelennydomain",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "PokeLennyDomainPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "PokeLennyDomainPackageTests",
+      "-package-name",
+      "pokelennydomain",
+      "-c",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/include/PokeLennyDomainPackageTests-Swift.h",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "pokelennydomain",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "PokeLennyDomainTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "PokeLennyDomainTests",
+      "-package-name",
+      "pokelennydomain",
+      "-c",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Tests/PokeLennyDomainTests/AppShellModelsTests.swift",
+      "-I",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "pokelennydomain",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "PokeLennyDomain" : [
+
+    ],
+    "PokeLennyDomainPackageTests" : [
+      "PokeLennyDomainTests",
+      "PokeLennyDomain"
+    ],
+    "PokeLennyDomainTests" : [
+      "PokeLennyDomain"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/AppShellModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/SessionSnapshot.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/sources"
+    },
+    "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/sources"
+    },
+    "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/AppShellModelsTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Tests/PokeLennyDomainTests/AppShellModelsTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomainTests.build/sources"
+    },
+    "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/master.swiftdeps"
+  },
+  "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/AppShellModels.swift": {
+    "dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels.d",
+    "object": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels.swift.o",
+    "swiftmodule": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels~partial.swiftmodule",
+    "swift-dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels.swiftdeps",
+    "diagnostics": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/AppShellModels.dia"
+  },
+  "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/Sources/PokeLennyDomain/SessionSnapshot.swift": {
+    "dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot.d",
+    "object": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot.swift.o",
+    "swiftmodule": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot~partial.swiftmodule",
+    "swift-dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot.swiftdeps",
+    "diagnostics": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyDomain/.build/arm64-apple-macosx/debug/PokeLennyDomain.build/SessionSnapshot.dia"
+  }
+}

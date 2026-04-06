@@ -1,0 +1,144 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "xpPerCorrect": 10,
+      "xpToNextLevel": 200
+    },
+    {
+      "level": 2,
+      "xpPerCorrect": 15,
+      "xpToNextLevel": 360
+    },
+    {
+      "level": 3,
+      "xpPerCorrect": 20,
+      "xpToNextLevel": 480
+    },
+    {
+      "level": 4,
+      "xpPerCorrect": 25,
+      "xpToNextLevel": 600
+    },
+    {
+      "level": 5,
+      "xpPerCorrect": 30,
+      "xpToNextLevel": 720
+    },
+    {
+      "level": 6,
+      "xpPerCorrect": 35,
+      "xpToNextLevel": 840
+    },
+    {
+      "level": 7,
+      "xpPerCorrect": 40,
+      "xpToNextLevel": 960
+    },
+    {
+      "level": 8,
+      "xpPerCorrect": 45,
+      "xpToNextLevel": 1080
+    },
+    {
+      "level": 9,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 10,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 11,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 12,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 13,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 14,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 15,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 16,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 17,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 18,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 19,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 20,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 21,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 22,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 23,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 24,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 25,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 26,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 27,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    },
+    {
+      "level": 28,
+      "xpPerCorrect": 50,
+      "xpToNextLevel": 1200
+    }
+  ]
+}

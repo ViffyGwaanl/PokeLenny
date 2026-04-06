@@ -1,0 +1,417 @@
+[
+  {
+    "stage": 1,
+    "guestIDs": [
+      "guest-brian-chesky",
+      "guest-ben-horowitz",
+      "guest-elena-verna",
+      "guest-brian-balfour",
+      "guest-seth-godin",
+      "guest-jake-knapp-john-zeratsky",
+      "guest-stewart-butterfield",
+      "guest-tobi-lutke",
+      "guest-dylan-field",
+      "guest-melanie-perkins"
+    ]
+  },
+  {
+    "stage": 2,
+    "guestIDs": [
+      "guest-marty-cagan",
+      "guest-eric-ries",
+      "guest-kim-scott",
+      "guest-julie-zhuo",
+      "guest-geoffrey-moore",
+      "guest-annie-duke",
+      "guest-roger-martin",
+      "guest-richard-rumelt",
+      "guest-nancy-duarte",
+      "guest-teresa-torres"
+    ]
+  },
+  {
+    "stage": 3,
+    "guestIDs": [
+      "guest-shreyas-doshi",
+      "guest-gibson-biddle",
+      "guest-ken-norton",
+      "guest-april-dunford",
+      "guest-casey-winters",
+      "guest-hamilton-helmer",
+      "guest-nir-eyal",
+      "guest-scott-belsky",
+      "guest-ivan-zhao",
+      "guest-karri-saarinen"
+    ]
+  },
+  {
+    "stage": 4,
+    "guestIDs": [
+      "guest-bret-taylor",
+      "guest-mike-krieger",
+      "guest-drew-houston",
+      "guest-guillermo-rauch",
+      "guest-howie-liu",
+      "guest-uri-levine",
+      "guest-matt-mullenweg",
+      "guest-kevin-weil",
+      "guest-gustav-soderstrom",
+      "guest-jason-fried"
+    ]
+  },
+  {
+    "stage": 5,
+    "guestIDs": [
+      "guest-camille-fournier",
+      "guest-bill-carr",
+      "guest-bob-moesta",
+      "guest-claire-hughes-johnson",
+      "guest-will-larson",
+      "guest-molly-graham",
+      "guest-katie-dill",
+      "guest-todd-jackson",
+      "guest-jerry-colonna",
+      "guest-deb-liu"
+    ]
+  },
+  {
+    "stage": 6,
+    "guestIDs": [
+      "guest-andy-raskin",
+      "guest-dan-shipper",
+      "guest-lulu-cheng-meservey",
+      "guest-wes-kao",
+      "guest-kristen-berman",
+      "guest-julian-shapiro",
+      "guest-patrick-campbell",
+      "guest-jason-m-lemkin",
+      "guest-pete-kazanjy",
+      "guest-ryan-hoover"
+    ]
+  },
+  {
+    "stage": 7,
+    "guestIDs": [
+      "guest-amjad-masad",
+      "guest-logan-kilpatrick",
+      "guest-nick-turley",
+      "guest-varun-mohan",
+      "guest-anton-osika",
+      "guest-scott-wu",
+      "guest-michael-truell",
+      "guest-rahul-vohra",
+      "guest-david-singleton",
+      "guest-aparna-chennapragada"
+    ]
+  },
+  {
+    "stage": 8,
+    "guestIDs": [
+      "guest-bob-baxley",
+      "guest-john-cutler",
+      "guest-itamar-gilad",
+      "guest-janna-bastow",
+      "guest-nicole-forsgren",
+      "guest-heidi-helfand",
+      "guest-petra-wille",
+      "guest-matt-lemay",
+      "guest-donna-lichaw",
+      "guest-christina-wodtke"
+    ]
+  },
+  {
+    "stage": 9,
+    "guestIDs": [
+      "guest-andrew-wilkinson",
+      "guest-dalton-caldwell",
+      "guest-mike-maples-jr",
+      "guest-sarah-tavel",
+      "guest-kunal-shah",
+      "guest-chip-conley",
+      "guest-sam-lessin",
+      "guest-graham-weaver",
+      "guest-dharmesh-shah",
+      "guest-farhan-thawar"
+    ]
+  },
+  {
+    "stage": 10,
+    "guestIDs": [
+      "guest-andy-johns",
+      "guest-josh-miller",
+      "guest-bangaly-kaba",
+      "guest-oji-udezue",
+      "guest-emilie-gerber",
+      "guest-hilary-gridley",
+      "guest-ethan-evans",
+      "guest-gina-gotthilf",
+      "guest-jason-feifer",
+      "guest-ryan-singer"
+    ]
+  },
+  {
+    "stage": 11,
+    "guestIDs": [
+      "guest-ada-chen-rekhi",
+      "guest-peter-deng",
+      "guest-camille-ricketts",
+      "guest-marily-nika",
+      "guest-nilan-peiris",
+      "guest-ravi-mehta",
+      "guest-matt-mochary",
+      "guest-matt-dixon",
+      "guest-matthew-dicks",
+      "guest-mihika-kapoor"
+    ]
+  },
+  {
+    "stage": 12,
+    "guestIDs": [
+      "guest-dr-fei-fei-li",
+      "guest-ronny-kohavi",
+      "guest-gokul-rajaram",
+      "guest-naomi-gleit",
+      "guest-tamar-yehoshua",
+      "guest-kayvon-beykpour",
+      "guest-nickey-skarstad",
+      "guest-noah-weiss",
+      "guest-tom-conrad",
+      "guest-kevin-aluwi"
+    ]
+  },
+  {
+    "stage": 13,
+    "guestIDs": [
+      "guest-alisa-cohn",
+      "guest-ami-vora",
+      "guest-chip-huyen",
+      "guest-chris-hutchins",
+      "guest-jessica-livingston",
+      "guest-jiaona-zhang",
+      "guest-joe-hudson",
+      "guest-matt-abrahams",
+      "guest-paul-adams",
+      "guest-paul-millerd"
+    ]
+  },
+  {
+    "stage": 14,
+    "guestIDs": [
+      "guest-alex-komoroske",
+      "guest-daniel-lereya",
+      "guest-eoghan-mccabe",
+      "guest-eric-simons",
+      "guest-gaurav-misra",
+      "guest-ian-mcallister",
+      "guest-judd-antin",
+      "guest-robby-stein",
+      "guest-ryan-j-salva",
+      "guest-tomer-cohen"
+    ]
+  },
+  {
+    "stage": 15,
+    "guestIDs": [
+      "guest-adam-fishman",
+      "guest-adam-grenier",
+      "guest-adriel-frederick",
+      "guest-albert-cheng",
+      "guest-alex-hardimen",
+      "guest-alexander-embiricos",
+      "guest-anneka-gupta",
+      "guest-annie-pearl",
+      "guest-anuj-rathi",
+      "guest-archie-abrams"
+    ]
+  },
+  {
+    "stage": 16,
+    "guestIDs": [
+      "guest-arielle-jackson",
+      "guest-asha-sharma",
+      "guest-austin-hay",
+      "guest-ayo-omojola",
+      "guest-barbra-gago",
+      "guest-ben-williams",
+      "guest-benjamin-lauzier",
+      "guest-benjamin-mann",
+      "guest-boz",
+      "guest-brandon-chu"
+    ]
+  },
+  {
+    "stage": 17,
+    "guestIDs": [
+      "guest-brendan-foody",
+      "guest-brian-tolkin",
+      "guest-cam-adams",
+      "guest-camille-hearst",
+      "guest-carilu-dietrich",
+      "guest-carole-robin",
+      "guest-chandra-janakiraman",
+      "guest-christian-idiodi",
+      "guest-christine-itwaru",
+      "guest-christopher-lochhead"
+    ]
+  },
+  {
+    "stage": 18,
+    "guestIDs": [
+      "guest-christopher-miller",
+      "guest-claire-butler",
+      "guest-claire-vo",
+      "guest-crystal-w",
+      "guest-dan-hockenmaier",
+      "guest-david-placek",
+      "guest-dhanji-r-prasanna",
+      "guest-dmitry-zlokazov",
+      "guest-ebi-atawodi",
+      "guest-edwin-chen"
+    ]
+  },
+  {
+    "stage": 19,
+    "guestIDs": [
+      "guest-eeke-de-milliano",
+      "guest-eli-schwartz",
+      "guest-elizabeth-stone",
+      "guest-emily-kramer",
+      "guest-ethan-smith",
+      "guest-evan-lapointe",
+      "guest-fareed-mosavat",
+      "guest-garrett-lord",
+      "guest-geoff-charles",
+      "guest-gia-laudi"
+    ]
+  },
+  {
+    "stage": 20,
+    "guestIDs": [
+      "guest-gergely",
+      "guest-grant-lee",
+      "guest-gustaf-alstromer",
+      "guest-hamel-husain-shreya-shankar",
+      "guest-sean-ellis",
+      "guest-hari-srinivasan",
+      "guest-hila-qu",
+      "guest-inbal-s",
+      "guest-jackson-shuttleworth",
+      "guest-jag-duggal",
+      "guest-jason-droege"
+    ]
+  },
+  {
+    "stage": 21,
+    "guestIDs": [
+      "guest-jason-shah",
+      "guest-jeanne-grosser",
+      "guest-jeff-weinstein",
+      "guest-jeffrey-pfeffer",
+      "guest-jen-abel",
+      "guest-jeremy-henrickson",
+      "guest-jessica-hische",
+      "guest-jess-lachs",
+      "guest-john-mark-nickels",
+      "guest-jonathan-becker"
+    ]
+  },
+  {
+    "stage": 22,
+    "guestIDs": [
+      "guest-jonathan-lowenhar",
+      "guest-jonny-miller",
+      "guest-jules-walter",
+      "guest-julia-schottenstein",
+      "guest-karina-nguyen",
+      "guest-keith-coleman-jay-baxter",
+      "guest-keith-yandell",
+      "guest-kenneth-berger",
+      "guest-kevin-yien",
+      "guest-krithika-shankarraman"
+    ]
+  },
+  {
+    "stage": 23,
+    "guestIDs": [
+      "guest-lane-shackleton",
+      "guest-laura-modi",
+      "guest-laura-schaffer",
+      "guest-lauren-ipsen",
+      "guest-lauryn-isford",
+      "guest-luc-levesque",
+      "guest-maggie-crowley",
+      "guest-manik-gupta",
+      "guest-maya-prohovnik",
+      "guest-mayur-kamat"
+    ]
+  },
+  {
+    "stage": 24,
+    "guestIDs": [
+      "guest-megan-cook",
+      "guest-melissa-tan",
+      "guest-meltem-kuran",
+      "guest-merci-grace",
+      "guest-nabeel-s-qureshi",
+      "guest-nan-yu",
+      "guest-naomi-ionita",
+      "guest-nikhyl-singhal",
+      "guest-nikita-miller",
+      "guest-noam-lovinsky"
+    ]
+  },
+  {
+    "stage": 25,
+    "guestIDs": [
+      "guest-paige-costello",
+      "guest-phyl-terry",
+      "guest-raaz-herzberg",
+      "guest-rachel-lockett",
+      "guest-ramesh-johari",
+      "guest-ray-cao",
+      "guest-sachin-monga",
+      "guest-sahil-mansuri",
+      "guest-sam-schillace",
+      "guest-sanchan-saxena"
+    ]
+  },
+  {
+    "stage": 26,
+    "guestIDs": [
+      "guest-sander-schulhoff",
+      "guest-shaun-clowes",
+      "guest-shishir-mehrotra",
+      "guest-shweta-shriva",
+      "guest-sri-batchu",
+      "guest-sriram-and-aarthi",
+      "guest-tanguy-crusson",
+      "guest-tim-holley",
+      "guest-timothy-davis",
+      "guest-tristan-de-montebello"
+    ]
+  },
+  {
+    "stage": 27,
+    "guestIDs": [
+      "guest-upasna-gautam",
+      "guest-varun-parmar",
+      "guest-vijay",
+      "guest-vikrama-dhiman",
+      "guest-yuhki-yamashata",
+      "guest-yuriy-timen",
+      "guest-zevi-arnovitz",
+      "guest-zoelle-egner"
+    ]
+  },
+  {
+    "stage": 28,
+    "guestIDs": [
+      "guest-jackie-bavaro",
+      "guest-madhavan-ramanujam",
+      "guest-matt-macinnis",
+      "guest-melissa-perri",
+      "guest-marc-benioff",
+      "guest-nikita-bier"
+    ]
+  }
+]

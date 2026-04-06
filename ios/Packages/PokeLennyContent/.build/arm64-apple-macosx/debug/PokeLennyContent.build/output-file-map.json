@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/master.swiftdeps"
+  },
+  "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/Sources/PokeLennyContent/ContractBundle.swift": {
+    "dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/ContractBundle.d",
+    "object": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/ContractBundle.swift.o",
+    "swiftmodule": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/ContractBundle~partial.swiftmodule",
+    "swift-dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/ContractBundle.swiftdeps",
+    "diagnostics": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/ContractBundle.dia"
+  },
+  "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/Sources/PokeLennyContent/NativeContractLoader.swift": {
+    "dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/NativeContractLoader.d",
+    "object": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/NativeContractLoader.swift.o",
+    "swiftmodule": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/NativeContractLoader~partial.swiftmodule",
+    "swift-dependencies": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/NativeContractLoader.swiftdeps",
+    "diagnostics": "/Users/gwaanl/.config/superpowers/worktrees/PokeLenny/apple-native-app-shell/ios/Packages/PokeLennyContent/.build/arm64-apple-macosx/debug/PokeLennyContent.build/NativeContractLoader.dia"
+  }
+}
