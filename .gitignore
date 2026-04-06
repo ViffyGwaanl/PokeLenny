@@ -31,6 +31,11 @@ coverage
 
 *.tsbuildinfo
 
+.superpowers/
+ios/build/
+ios/DerivedData/
+ios/PokeLenny.xcodeproj/
+
 # Internal development docs
 AUDIO_SYSTEM.md
 BATTLE_INTEGRATION.md

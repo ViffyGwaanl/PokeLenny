@@ -1,0 +1,51 @@
+name: PokeLenny
+options:
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    PRODUCT_BUNDLE_IDENTIFIER: com.gwaanl.pokelenny
+packages:
+  PokeLennyDomain:
+    path: Packages/PokeLennyDomain
+  PokeLennyContent:
+    path: Packages/PokeLennyContent
+  PokeLennyPersistence:
+    path: Packages/PokeLennyPersistence
+  PokeLennyAI:
+    path: Packages/PokeLennyAI
+  PokeLennyGameKit:
+    path: Packages/PokeLennyGameKit
+  PokeLennyUI:
+    path: Packages/PokeLennyUI
+targets:
+  PokeLennyMobile:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - Apps/PokeLennyMobile/Sources
+      - path: Resources/ios-contract
+        buildPhase: resources
+    dependencies:
+      - package: PokeLennyDomain
+      - package: PokeLennyContent
+      - package: PokeLennyPersistence
+      - package: PokeLennyAI
+      - package: PokeLennyGameKit
+      - package: PokeLennyUI
+  PokeLennyMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - Apps/PokeLennyMac/Sources
+      - path: Resources/ios-contract
+        buildPhase: resources
+    dependencies:
+      - package: PokeLennyDomain
+      - package: PokeLennyContent
+      - package: PokeLennyPersistence
+      - package: PokeLennyAI
+      - package: PokeLennyGameKit
+      - package: PokeLennyUI

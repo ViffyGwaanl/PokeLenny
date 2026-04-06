@@ -31,7 +31,10 @@
         "build": "vite build --config vite/config.prod.mjs",
         "test:ios-contract": "node --test tests/ios-contract/*.test.mjs",
         "build:ios-contract": "node scripts/export-ios-contract.mjs",
-        "validate:ios-contract": "node scripts/validate-ios-contract.mjs"
+        "validate:ios-contract": "node scripts/validate-ios-contract.mjs",
+        "generate:apple-shell": "bash ios/Scripts/generate-project.sh",
+        "build:apple-shell": "xcodebuild -workspace ios/PokeLenny.xcworkspace -scheme PokeLennyMobile -destination 'platform=iOS Simulator,name=iPhone 17' build",
+        "test:apple-shell": "bash ios/Scripts/test-native-shell.sh"
     },
     "dependencies": {
         "@iconify/icons-pixelarticons": "^1.2.5",
