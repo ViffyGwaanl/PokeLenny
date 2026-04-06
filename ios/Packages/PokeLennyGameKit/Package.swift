@@ -7,7 +7,17 @@ let package = Package(
     products: [
         .library(name: "PokeLennyGameKit", targets: ["PokeLennyGameKit"])
     ],
+    dependencies: [
+        .package(path: "../PokeLennyDomain")
+    ],
     targets: [
-        .target(name: "PokeLennyGameKit")
+        .target(
+            name: "PokeLennyGameKit",
+            dependencies: ["PokeLennyDomain"]
+        ),
+        .testTarget(
+            name: "PokeLennyGameKitTests",
+            dependencies: ["PokeLennyGameKit", "PokeLennyDomain"]
+        )
     ]
 )
