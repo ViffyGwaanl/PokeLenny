@@ -35,6 +35,8 @@ coverage
 ios/build/
 ios/DerivedData/
 ios/PokeLenny.xcodeproj/
+ios/Packages/**/.build/
+ios/Packages/**/.swiftpm/
 
 # Internal development docs
 AUDIO_SYSTEM.md
