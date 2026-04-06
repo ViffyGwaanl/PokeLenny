@@ -28,7 +28,10 @@
     ],
     "scripts": {
         "dev": "vite --config vite/config.dev.mjs",
-        "build": "vite build --config vite/config.prod.mjs"
+        "build": "vite build --config vite/config.prod.mjs",
+        "test:ios-contract": "node --test tests/ios-contract/*.test.mjs",
+        "build:ios-contract": "node scripts/export-ios-contract.mjs",
+        "validate:ios-contract": "node scripts/validate-ios-contract.mjs"
     },
     "dependencies": {
         "@iconify/icons-pixelarticons": "^1.2.5",

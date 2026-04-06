@@ -1,0 +1,38 @@
+[
+  {
+    "worldIndex": 0,
+    "key": "large-map",
+    "tilesetName": "tuxmon-sample-32px-extruded",
+    "tilesKey": "tiles",
+    "segmentWidth": 40,
+    "spawnableTileIDs": [
+      149,
+      150,
+      151,
+      173,
+      175,
+      198
+    ],
+    "music": "overworld",
+    "layers": {
+      "below": "Below Player",
+      "world": "World",
+      "above": "Above Player",
+      "objects": "Objects"
+    }
+  },
+  {
+    "worldIndex": 1,
+    "key": "desert-map",
+    "tilesetName": "Desert",
+    "tilesKey": "desert-tiles",
+    "segmentWidth": null,
+    "spawnableTileIDs": [],
+    "music": "desert",
+    "layers": {
+      "below": "Ground",
+      "world": "Ground",
+      "above": null
+    }
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "rules": {
+    "bossGuestNames": [
+      "Brian Balfour"
+    ],
+    "defaultQuestionCount": 3,
+    "bonusQuestionChance": 0.05,
+    "winThreshold": {
+      "minimumAccuracy": 0.6
+    },
+    "rewards": {
+      "progressionXpPerCorrectCappedAt": 50,
+      "bossCorrectXpOverride": 30,
+      "bonusQuestionExtraXpMultiplier": 2,
+      "bonusQuestionHpBonus": 10,
+      "perfectBattleXpMultiplier": 3,
+      "perfectBattleHpBonus": 20
+    },
+    "penalties": {
+      "normalWrongAnswerHp": 10,
+      "bossWrongAnswerHp": 20
+    }
+  },
+  "cases": [
+    {
+      "id": "normal-threshold-win",
+      "playerLevel": 1,
+      "guestName": "Shreyas Doshi",
+      "isBossBattle": false,
+      "playerStartingHP": 100,
+      "playerMaxHP": 100,
+      "questionResults": [
+        {
+          "correct": true,
+          "bonus": false
+        },
+        {
+          "correct": true,
+          "bonus": false
+        },
+        {
+          "correct": false,
+          "bonus": false
+        }
+      ],
+      "correctAnswers": 2,
+      "wrongAnswers": 1,
+      "accuracy": 0.6667,
+      "won": true,
+      "perfectBattle": false,
+      "xpPerCorrect": 10,
+      "xpGained": 20,
+      "hpDelta": -10
+    },
+    {
+      "id": "normal-bonus-perfect",
+      "playerLevel": 1,
+      "guestName": "Shreyas Doshi",
+      "isBossBattle": false,
+      "playerStartingHP": 70,
+      "playerMaxHP": 100,
+      "questionResults": [
+        {
+          "correct": true,
+          "bonus": true
+        },
+        {
+          "correct": true,
+          "bonus": false
+        },
+        {
+          "correct": true,
+          "bonus": false
+        }
+      ],
+      "correctAnswers": 3,
+      "wrongAnswers": 0,
+      "accuracy": 1,
+      "won": true,
+      "perfectBattle": true,
+      "xpPerCorrect": 10,
+      "xpGained": 80,
+      "hpDelta": 30
+    },
+    {
+      "id": "normal-loss",
+      "playerLevel": 1,
+      "guestName": "Shreyas Doshi",
+      "isBossBattle": false,
+      "playerStartingHP": 100,
+      "playerMaxHP": 100,
+      "questionResults": [
+        {
+          "correct": true,
+          "bonus": false
+        },
+        {
+          "correct": false,
+          "bonus": false
+        },
+        {
+          "correct": false,
+          "bonus": false
+        }
+      ],
+      "correctAnswers": 1,
+      "wrongAnswers": 2,
+      "accuracy": 0.3333,
+      "won": false,
+      "perfectBattle": false,
+      "xpPerCorrect": 10,
+      "xpGained": 10,
+      "hpDelta": -20
+    },
+    {
+      "id": "boss-perfect",
+      "playerLevel": 1,
+      "guestName": "Brian Balfour",
+      "isBossBattle": true,
+      "playerStartingHP": 80,
+      "playerMaxHP": 100,
+      "questionResults": [
+        {
+          "correct": true,
+          "bonus": false
+        },
+        {
+          "correct": true,
+          "bonus": false
+        },
+        {
+          "correct": true,
+          "bonus": false
+        }
+      ],
+      "correctAnswers": 3,
+      "wrongAnswers": 0,
+      "accuracy": 1,
+      "won": true,
+      "perfectBattle": true,
+      "xpPerCorrect": 30,
+      "xpGained": 180,
+      "hpDelta": 20
+    },
+    {
+      "id": "boss-loss",
+      "playerLevel": 1,
+      "guestName": "Brian Balfour",
+      "isBossBattle": true,
+      "playerStartingHP": 100,
+      "playerMaxHP": 100,
+      "questionResults": [
+        {
+          "correct": false,
+          "bonus": false
+        },
+        {
+          "correct": false,
+          "bonus": false
+        },
+        {
+          "correct": true,
+          "bonus": false
+        }
+      ],
+      "correctAnswers": 1,
+      "wrongAnswers": 2,
+      "accuracy": 0.3333,
+      "won": false,
+      "perfectBattle": false,
+      "xpPerCorrect": 30,
+      "xpGained": 30,
+      "hpDelta": -40
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "stageName": "Cameron Adams",
+    "sourceName": "Cam Adams",
+    "stageGuestID": "guest-cameron-adams",
+    "sourceGuestID": "guest-cam-adams"
+  },
+  {
+    "stageName": "Georgiana Laudi",
+    "sourceName": "Gia Laudi",
+    "stageGuestID": "guest-georgiana-laudi",
+    "sourceGuestID": "guest-gia-laudi"
+  },
+  {
+    "stageName": "Jeanne DeWitt Grosser",
+    "sourceName": "Jeanne Grosser",
+    "stageGuestID": "guest-jeanne-dewitt-grosser",
+    "sourceGuestID": "guest-jeanne-grosser"
+  },
+  {
+    "stageName": "Jessica Lachs",
+    "sourceName": "Jess Lachs",
+    "stageGuestID": "guest-jessica-lachs",
+    "sourceGuestID": "guest-jess-lachs"
+  },
+  {
+    "stageName": "Yuhki Yamashita",
+    "sourceName": "Yuhki Yamashata",
+    "stageGuestID": "guest-yuhki-yamashita",
+    "sourceGuestID": "guest-yuhki-yamashata"
+  },
+  {
+    "stageName": "Alex Hardiman",
+    "sourceName": "Alex Hardimen",
+    "stageGuestID": "guest-alex-hardiman",
+    "sourceGuestID": "guest-alex-hardimen"
+  },
+  {
+    "stageName": "Mike Maples, Jr.",
+    "sourceName": "Mike Maples Jr",
+    "stageGuestID": "guest-mike-maples-jr",
+    "sourceGuestID": "guest-mike-maples-jr"
+  },
+  {
+    "stageName": "Dr. Fei-Fei Li",
+    "sourceName": "Dr. Fei Fei Li",
+    "stageGuestID": "guest-dr-fei-fei-li",
+    "sourceGuestID": "guest-dr-fei-fei-li"
+  },
+  {
+    "stageName": "Jason Lemkin",
+    "sourceName": "Jason M Lemkin",
+    "stageGuestID": "guest-jason-lemkin",
+    "sourceGuestID": "guest-jason-m-lemkin"
+  },
+  {
+    "stageName": "Keith Coleman",
+    "sourceName": "Keith Coleman & Jay Baxter",
+    "stageGuestID": "guest-keith-coleman",
+    "sourceGuestID": "guest-keith-coleman-jay-baxter"
+  },
+  {
+    "stageName": "Gustav Söderström",
+    "sourceName": "Gustav Söderström",
+    "stageGuestID": "guest-gustav-soderstrom",
+    "sourceGuestID": "guest-gustav-soderstrom"
+  },
+  {
+    "stageName": "Shreya Shankar",
+    "sourceName": "Hamel Husain & Shreya Shankar",
+    "stageGuestID": "guest-shreya-shankar",
+    "sourceGuestID": "guest-hamel-husain-shreya-shankar"
+  },
+  {
+    "stageName": "John Zeratsky",
+    "sourceName": "Jake Knapp + John Zeratsky",
+    "stageGuestID": "guest-john-zeratsky",
+    "sourceGuestID": "guest-jake-knapp-john-zeratsky"
+  }
+]
