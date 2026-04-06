@@ -21,7 +21,16 @@ public struct NativeContractLoader: Sendable {
             [StagePayload].self,
             from: try Data(contentsOf: bundleRootURL.appendingPathComponent("content/stages.json"))
         )
+        let worlds = try decoder.decode(
+            [WorldPayload].self,
+            from: try Data(contentsOf: bundleRootURL.appendingPathComponent("content/worlds.json"))
+        )
 
-        return NativeContractBundle(guestsEn: guestsEn, guestsZh: guestsZh, stages: stages)
+        return NativeContractBundle(
+            guestsEn: guestsEn,
+            guestsZh: guestsZh,
+            stages: stages,
+            worlds: worlds
+        )
     }
 }
