@@ -68,7 +68,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 xcodebuild \
   -workspace "$ROOT_DIR/ios/PokeLenny.xcworkspace" \
   -scheme PokeLennyMobile \
-  -destination "platform=iOS Simulator,name=iPhone 16" \
+  -destination "platform=iOS Simulator,name=iPhone 17" \
   build
 ```
 
@@ -94,7 +94,7 @@ Update `package.json` scripts:
 {
   "scripts": {
     "generate:apple-shell": "bash ios/Scripts/generate-project.sh",
-    "build:apple-shell": "xcodebuild -workspace ios/PokeLenny.xcworkspace -scheme PokeLennyMobile -destination 'platform=iOS Simulator,name=iPhone 16' build",
+    "build:apple-shell": "xcodebuild -workspace ios/PokeLenny.xcworkspace -scheme PokeLennyMobile -destination 'platform=iOS Simulator,name=iPhone 17' build",
     "test:apple-shell": "bash ios/Scripts/test-native-shell.sh"
   }
 }
@@ -179,10 +179,10 @@ targets:
       - package: PokeLennyUI
 ```
 
-- [ ] **Step 5: Re-run the smoke script and verify the failure moves to missing source files**
+- [ ] **Step 5: Re-run the smoke script and verify the failure moves to missing package and source scaffolding**
 
 Run: `bash ios/Scripts/test-native-shell.sh`  
-Expected: FAIL from `xcodebuild` because `PokeLennyMobileApp.swift` and package sources do not exist yet, proving project generation now works.
+Expected: FAIL from `xcodegen` validation because the referenced local Swift packages, app source directories, and bundled contract resource directories do not exist yet, proving the failure has moved past missing script/workspace files and into the next scaffolding layer.
 
 - [ ] **Step 6: Commit**
 
@@ -875,7 +875,7 @@ done
 xcodebuild \
   -workspace "$ROOT_DIR/ios/PokeLenny.xcworkspace" \
   -scheme PokeLennyMobile \
-  -destination "platform=iOS Simulator,name=iPhone 16" \
+  -destination "platform=iOS Simulator,name=iPhone 17" \
   build
 
 xcodebuild \
