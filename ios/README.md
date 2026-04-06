@@ -22,8 +22,25 @@
   - 基于已生成的 `ios/PokeLenny.xcodeproj` 构建 `PokeLennyMobile`
 - `npm run test:apple-shell`
   - 依次执行 Swift package 单元测试
+  - 包含 `PokeLennyGameKit` 的地图运行时测试
   - 构建 `PokeLennyMobile`
   - 构建 `PokeLennyMac`
+
+## 当前切片
+
+- 当前已交付 `Home -> Overworld -> Encounter -> Overworld` 的原生纵切
+- `Home` 在没有存档时显示 `New Game`，有 `autosave` 时显示 `Continue Game`
+- 进入地图后使用屏幕上的 `Up / Down / Left / Right` 按钮移动
+- 玩家靠近 `Elena Verna` 时会触发 stage 1 遭遇卡片
+- 在遭遇卡片点击 `Back To Map` 会回到地图
+
+## 存档与资源
+
+- 当前切片使用 `autosave` 恢复探索状态
+- `continueGame()`、地图移动状态更新、进入遭遇、离开遭遇，都会刷新 `autosave`
+- 运行时存档目录位于 `Application Support/<bundle id>/Saves`
+- 原生合同资源源码位于 `Resources/ios-contract/content`
+- app 构建产物里的 JSON 资源会平铺到 bundle resources 根目录；当前 loader 同时兼容仓库内层级布局和运行时平铺布局
 
 ## 维护约定
 

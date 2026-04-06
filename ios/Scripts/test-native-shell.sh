@@ -7,7 +7,7 @@ echo "[apple-shell] generating Xcode project"
 "$ROOT_DIR/ios/Scripts/generate-project.sh"
 
 # Keep this list aligned with packages that currently declare test targets.
-for package in PokeLennyDomain PokeLennyContent PokeLennyPersistence PokeLennyAI PokeLennyUI; do
+for package in PokeLennyDomain PokeLennyContent PokeLennyPersistence PokeLennyAI PokeLennyGameKit PokeLennyUI; do
   echo "[apple-shell] testing package: $package"
   (cd "$ROOT_DIR/ios/Packages/$package" && swift test)
 done
