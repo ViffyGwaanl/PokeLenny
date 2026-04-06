@@ -4,7 +4,6 @@ options:
 settings:
   base:
     SWIFT_VERSION: 6.0
-    PRODUCT_BUNDLE_IDENTIFIER: com.gwaanl.pokelenny
 packages:
   PokeLennyDomain:
     path: Packages/PokeLennyDomain
@@ -23,6 +22,10 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "18.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gwaanl.pokelenny.mobile
+        GENERATE_INFOPLIST_FILE: YES
     sources:
       - Apps/PokeLennyMobile/Sources
       - path: Resources/ios-contract
@@ -38,6 +41,10 @@ targets:
     type: application
     platform: macOS
     deploymentTarget: "15.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gwaanl.pokelenny.mac
+        GENERATE_INFOPLIST_FILE: YES
     sources:
       - Apps/PokeLennyMac/Sources
       - path: Resources/ios-contract
