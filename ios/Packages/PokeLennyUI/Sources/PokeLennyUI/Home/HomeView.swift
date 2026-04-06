@@ -11,9 +11,9 @@ public struct HomeView: View {
         VStack(spacing: 16) {
             Text("PokeLenny")
                 .font(.largeTitle.bold())
-            Text("Apple-native shell")
+            Text("Apple-native overworld slice")
                 .foregroundStyle(.secondary)
-            Button("Continue Game") {
+            Button(store.hasActiveSession ? "Continue Game" : "New Game") {
                 store.continueGame()
             }
             Button("Collection") {

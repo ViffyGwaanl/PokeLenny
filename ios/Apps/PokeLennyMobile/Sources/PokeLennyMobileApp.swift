@@ -1,12 +1,10 @@
+import Foundation
 import SwiftUI
-import PokeLennyContent
 import PokeLennyUI
 
 @main
 struct PokeLennyMobileApp: App {
-    @State private var store = AppStore.preview(
-        contractBundle: NativeContractBundle(guestsEn: [], guestsZh: [], stages: [])
-    )
+    @State private var store = AppStoreBootstrap.make()
 
     var body: some Scene {
         WindowGroup {

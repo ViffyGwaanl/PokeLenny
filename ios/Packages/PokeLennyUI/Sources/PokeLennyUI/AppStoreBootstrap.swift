@@ -1,0 +1,40 @@
+import Foundation
+import PokeLennyContent
+import PokeLennyPersistence
+
+public enum AppStoreBootstrap {
+    @MainActor
+    public static func make(resourceRootURL: URL, savesDirectory: URL) -> AppStore {
+        let bundle = (try? NativeContractLoader(bundleRootURL: resourceRootURL).load()) ?? .empty
+        let store = AppStore(
+            contractBundle: bundle,
+            sessionStore: FileSessionStore(rootDirectory: savesDirectory)
+        )
+        try? store.bootstrap()
+        return store
+    }
+
+    @MainActor
+    public static func make(bundle: Bundle = .main, fileManager: FileManager = .default) -> AppStore {
+        make(
+            resourceRootURL: bundle.resourceURL ?? fileManager.temporaryDirectory,
+            savesDirectory: defaultSavesDirectory(bundle: bundle, fileManager: fileManager)
+        )
+    }
+
+    public static func defaultSavesDirectory(
+        bundle: Bundle = .main,
+        fileManager: FileManager = .default
+    ) -> URL {
+        let baseURL = (try? fileManager.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: true
+        )) ?? fileManager.temporaryDirectory
+
+        return baseURL
+            .appendingPathComponent(bundle.bundleIdentifier ?? "PokeLenny", isDirectory: true)
+            .appendingPathComponent("Saves", isDirectory: true)
+    }
+}

@@ -19,8 +19,19 @@ public struct RootShellView: View {
                 SettingsView(store: store)
             case .aiConfiguration:
                 AIConfigurationView(store: store)
-            case .overworldPlaceholder:
-                OverworldPlaceholderView()
+            case .overworld:
+                if let activeSession = store.activeSession, let map = store.currentPrototypeMap {
+                    OverworldView(
+                        map: map,
+                        state: activeSession.overworld,
+                        onStateChange: store.updateOverworld,
+                        onEncounter: store.presentEncounter
+                    )
+                } else {
+                    HomeView(store: store)
+                }
+            case .encounter:
+                EncounterView(store: store)
             }
         }
     }
