@@ -27,6 +27,42 @@ public struct FileSessionStore: Sendable {
         return try JSONDecoder().decode(SessionSnapshot.self, from: data)
     }
 
+    public func summary(for slot: SaveSlot) throws -> SaveSlotSummary? {
+        let fileURL = fileURL(for: slot)
+        guard FileManager.default.fileExists(atPath: fileURL.path) else {
+            return nil
+        }
+
+        let snapshot = try load(from: slot)
+        let attributes = try FileManager.default.attributesOfItem(atPath: fileURL.path)
+        let lastModifiedAt = attributes[.modificationDate] as? Date ?? .distantPast
+
+        return SaveSlotSummary(
+            slot: slot,
+            playerName: snapshot.playerName,
+            currentStage: snapshot.currentStage,
+            playerLevel: snapshot.player.level,
+            playerCurrentHP: snapshot.player.hp,
+            capturedGuestCount: snapshot.collection.capturedGuestIDs.count,
+            lastModifiedAt: lastModifiedAt
+        )
+    }
+
+    public func listSlots(includingAutosave: Bool = false) throws -> [SaveSlotSummary] {
+        let slots = SaveSlot.allCases.filter { includingAutosave || $0 != .autosave }
+        return try slots.compactMap(summary(for:))
+            .sorted { $0.lastModifiedAt > $1.lastModifiedAt }
+    }
+
+    public func delete(_ slot: SaveSlot) throws {
+        let fileURL = fileURL(for: slot)
+        guard FileManager.default.fileExists(atPath: fileURL.path) else {
+            return
+        }
+
+        try FileManager.default.removeItem(at: fileURL)
+    }
+
     private func fileURL(for slot: SaveSlot) -> URL {
         rootDirectory.appendingPathComponent("\(slot.rawValue).json")
     }
