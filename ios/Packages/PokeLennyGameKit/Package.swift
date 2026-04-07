@@ -8,16 +8,17 @@ let package = Package(
         .library(name: "PokeLennyGameKit", targets: ["PokeLennyGameKit"])
     ],
     dependencies: [
+        .package(path: "../PokeLennyContent"),
         .package(path: "../PokeLennyDomain")
     ],
     targets: [
         .target(
             name: "PokeLennyGameKit",
-            dependencies: ["PokeLennyDomain"]
+            dependencies: ["PokeLennyContent", "PokeLennyDomain"]
         ),
         .testTarget(
             name: "PokeLennyGameKitTests",
-            dependencies: ["PokeLennyGameKit", "PokeLennyDomain"]
+            dependencies: ["PokeLennyContent", "PokeLennyGameKit", "PokeLennyDomain"]
         )
     ]
 )

@@ -134,6 +134,7 @@ public struct BattleResolution: Codable, Equatable, Sendable {
 
 public struct BattleState: Codable, Equatable, Sendable {
     public var guest: BattleGuestSnapshot
+    public var playerLevel: Int
     public var questions: [BattleQuestionSnapshot]
     public var currentQuestionIndex: Int
     public var selectedAnswerIndex: Int?
@@ -153,6 +154,7 @@ public struct BattleState: Codable, Equatable, Sendable {
 
     public init(
         guest: BattleGuestSnapshot,
+        playerLevel: Int = 1,
         questions: [BattleQuestionSnapshot],
         currentQuestionIndex: Int = 0,
         selectedAnswerIndex: Int? = nil,
@@ -171,6 +173,7 @@ public struct BattleState: Codable, Equatable, Sendable {
         resolution: BattleResolution? = nil
     ) {
         self.guest = guest
+        self.playerLevel = playerLevel
         self.questions = questions
         self.currentQuestionIndex = currentQuestionIndex
         self.selectedAnswerIndex = selectedAnswerIndex
@@ -192,6 +195,7 @@ public struct BattleState: Codable, Equatable, Sendable {
     public static func preview(guestID: String) -> BattleState {
         BattleState(
             guest: BattleGuestSnapshot(id: guestID, displayName: guestID),
+            playerLevel: 1,
             questions: [.fixture(id: "\(guestID)-q1")],
             playerStartingHP: 100,
             playerCurrentHP: 100,
