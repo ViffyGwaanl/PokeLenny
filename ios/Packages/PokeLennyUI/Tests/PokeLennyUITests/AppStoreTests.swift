@@ -50,6 +50,74 @@ import PokeLennyPersistence
 }
 
 @MainActor
+@Test func startBattleFromEncounterTransitionsIntoBattlePhase() throws {
+    let store = AppStore(contractBundle: makeBundle())
+    try store.bootstrap()
+    store.continueGame()
+    store.presentEncounter(guestID: "guest-elena-verna")
+
+    store.startBattle()
+
+    #expect(store.phase == .battle)
+    #expect(store.activeSession?.battle?.guest.id == "guest-elena-verna")
+    #expect(store.activeSession?.battle?.questions.count == 3)
+}
+
+@MainActor
+@Test func winningBattleCapturesGuestAndRemovesNpcFromPrototypeMap() throws {
+    let store = AppStore(contractBundle: makeBundle())
+    try store.bootstrap()
+    store.continueGame()
+    store.presentEncounter(guestID: "guest-elena-verna")
+    store.startBattle()
+
+    store.submitBattleAnswer(0)
+    store.advanceBattle()
+    store.submitBattleAnswer(0)
+    store.advanceBattle()
+    store.submitBattleAnswer(0)
+    store.advanceBattle()
+    store.finishBattleResult()
+
+    #expect(store.phase == .overworld)
+    #expect(store.activeSession?.collection.capturedGuestIDs.contains("guest-elena-verna") == true)
+    #expect(store.currentPrototypeMap?.encounterGuests.isEmpty == true)
+}
+
+@MainActor
+@Test func continueGameRestoresActiveBattleFromAutosave() throws {
+    let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
+    let sessionStore = FileSessionStore(rootDirectory: tempRoot)
+    var snapshot = SessionSnapshot.newGame(playerName: "Player")
+    snapshot.battle = BattleState.preview(guestID: "guest-elena-verna")
+    try sessionStore.save(snapshot, to: .autosave)
+
+    let store = AppStore(contractBundle: makeBundle(), sessionStore: sessionStore)
+    try store.bootstrap()
+    store.continueGame()
+
+    #expect(store.phase == .battle)
+}
+
+@MainActor
+@Test func continueGameRestoresBattleResultFromAutosave() throws {
+    let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
+    let sessionStore = FileSessionStore(rootDirectory: tempRoot)
+    var snapshot = SessionSnapshot.newGame(playerName: "Player")
+    var battle = BattleState.preview(guestID: "guest-elena-verna")
+    battle.phase = .result
+    battle.won = true
+    snapshot.battle = battle
+    try sessionStore.save(snapshot, to: .autosave)
+
+    let store = AppStore(contractBundle: makeBundle(), sessionStore: sessionStore)
+    try store.bootstrap()
+    store.continueGame()
+
+    #expect(store.phase == .battleResult)
+}
+
+@MainActor
 @Test func appStoreBootstrapsToHomeWithLoadedContract() throws {
     let store = AppStore.preview(contractBundle: makeBundle())
     #expect(store.phase == .home)
@@ -72,7 +140,58 @@ import PokeLennyPersistence
 private func makeBundle() -> NativeContractBundle {
     NativeContractBundle(
         guestsEn: [
-            GuestPayload(id: "guest-elena-verna", displayName: "Elena Verna", stage: 1)
+            GuestPayload(
+                id: "guest-elena-verna",
+                displayName: "Elena Verna",
+                title: "Growth Advisor",
+                avatarPath: "assets/elena-front.webp",
+                stage: 1,
+                episodeURL: "https://example.com/elena-verna",
+                episodeTitle: "Elena Verna",
+                locale: "en",
+                questions: [
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q1",
+                        prompt: "Question 1",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "Explanation 1",
+                        difficulty: "easy"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q2",
+                        prompt: "Question 2",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "Explanation 2",
+                        difficulty: "easy"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q3",
+                        prompt: "Question 3",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "Explanation 3",
+                        difficulty: "medium"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q4",
+                        prompt: "Question 4",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "Explanation 4",
+                        difficulty: "medium"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q5",
+                        prompt: "Question 5",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "Explanation 5",
+                        difficulty: "hard"
+                    )
+                ]
+            )
         ],
         guestsZh: [],
         stages: [

@@ -6,8 +6,10 @@ public enum AppStoreBootstrap {
     @MainActor
     public static func make(resourceRootURL: URL, savesDirectory: URL) -> AppStore {
         let bundle = (try? NativeContractLoader(bundleRootURL: resourceRootURL).load()) ?? .empty
+        let battleFixture = (try? BattleFixtureLoader(bundleRootURL: resourceRootURL).load()) ?? AppStore.defaultBattleFixture
         let store = AppStore(
             contractBundle: bundle,
+            battleFixture: battleFixture,
             sessionStore: FileSessionStore(rootDirectory: savesDirectory)
         )
         try? store.bootstrap()

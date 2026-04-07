@@ -13,6 +13,8 @@ public struct CollectionView: View {
                 .font(.title.bold())
             Text("Guests loaded: \(store.collectionGuestCount)")
                 .foregroundStyle(.secondary)
+            Text("Captured: \(store.activeSession?.collection.capturedGuestIDs.count ?? 0)")
+                .foregroundStyle(.secondary)
             Button("Back") {
                 store.returnHome()
             }

@@ -37,6 +37,10 @@ public struct OverworldMapDefinition: Equatable, Sendable {
     }
 
     public static func stageOnePrototype(encounterGuest: OverworldNPCDescriptor) -> OverworldMapDefinition {
+        stageOnePrototype(encounterGuests: [encounterGuest])
+    }
+
+    public static func stageOnePrototype(encounterGuests: [OverworldNPCDescriptor]) -> OverworldMapDefinition {
         let borderTiles = Set((0..<14).flatMap { x in
             [
                 TilePosition(x: x, y: 0),
@@ -61,7 +65,7 @@ public struct OverworldMapDefinition: Equatable, Sendable {
                 .union(interiorWall)
                 .union(spawnBlocker),
             spawnTile: TilePosition(x: 6, y: 4),
-            encounterGuests: [encounterGuest]
+            encounterGuests: encounterGuests
         )
     }
 }

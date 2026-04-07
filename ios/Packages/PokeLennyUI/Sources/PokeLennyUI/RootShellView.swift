@@ -32,6 +32,10 @@ public struct RootShellView: View {
                 }
             case .encounter:
                 EncounterView(store: store)
+            case .battle:
+                BattleView(store: store)
+            case .battleResult:
+                BattleResultView(store: store)
             }
         }
     }

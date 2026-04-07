@@ -8,15 +8,28 @@ public struct EncounterView: View {
     }
 
     public var body: some View {
+        let episodeURL = store.currentEncounterGuestEpisodeURL
+
         VStack(spacing: 20) {
             Text(store.currentEncounterGuest?.displayName ?? "Encounter")
                 .font(.largeTitle.bold())
-            Text("Encounter confirmed. Battle slice lands next.")
+            if let title = store.currentEncounterGuestTitle {
+                Text(title)
+                    .font(.title3.weight(.semibold))
+            }
+            Text("Ready to prove your product knowledge?")
                 .foregroundStyle(.secondary)
+            Button("Start Battle") {
+                store.startBattle()
+            }
+            .buttonStyle(.borderedProminent)
+            if let url = episodeURL {
+                Link("Open Episode", destination: url)
+            }
             Button("Back To Map") {
                 store.dismissEncounter()
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.bordered)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(32)

@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import PokeLennyContent
 import PokeLennyDomain
@@ -15,22 +16,51 @@ public final class AppStore {
         case aiConfiguration
         case overworld
         case encounter
+        case battle
+        case battleResult
     }
 
     public private(set) var phase: Phase
     public private(set) var contractBundle: NativeContractBundle
     public private(set) var activeSession: SessionSnapshot?
     public private(set) var encounterCatalog: StageEncounterCatalog
+    public private(set) var guestBattleCatalog: GuestBattleCatalog
+    private let battleFixture: BattleFixtureBundle
     private let sessionStore: FileSessionStore?
+
+    static let defaultBattleFixture = BattleFixtureBundle(
+        rules: BattleRulesPayload(
+            bossGuestNames: ["Brian Balfour"],
+            defaultQuestionCount: 3,
+            bonusQuestionChance: 0.05,
+            winThreshold: WinThresholdPayload(minimumAccuracy: 0.6),
+            rewards: RewardRulePayload(
+                progressionXPPerCorrectCappedAt: 50,
+                bossCorrectXPOverride: 30,
+                bonusQuestionExtraXPMultiplier: 2,
+                bonusQuestionHPBonus: 10,
+                perfectBattleXPMultiplier: 3,
+                perfectBattleHPBonus: 20
+            ),
+            penalties: PenaltyRulePayload(
+                normalWrongAnswerHP: 10,
+                bossWrongAnswerHP: 20
+            )
+        ),
+        cases: []
+    )
 
     public init(
         phase: Phase = .launching,
         contractBundle: NativeContractBundle,
+        battleFixture: BattleFixtureBundle? = nil,
         sessionStore: FileSessionStore? = nil
     ) {
         self.phase = phase
         self.contractBundle = contractBundle
         self.encounterCatalog = StageEncounterCatalog(bundle: contractBundle)
+        self.guestBattleCatalog = GuestBattleCatalog(bundle: contractBundle)
+        self.battleFixture = battleFixture ?? AppStore.defaultBattleFixture
         self.sessionStore = sessionStore
     }
 
@@ -40,6 +70,10 @@ public final class AppStore {
 
     public var hasActiveSession: Bool {
         activeSession != nil
+    }
+
+    public var activeBattle: BattleState? {
+        activeSession?.battle
     }
 
     public var currentEncounterGuest: StageEncounterGuest? {
@@ -53,19 +87,40 @@ public final class AppStore {
         return encounterCatalog.guests(for: activeSession.currentStage).first(where: { $0.id == guestID })
     }
 
-    public var currentPrototypeMap: OverworldMapDefinition? {
-        let stageGuests = encounterCatalog.guests(for: activeSession?.currentStage ?? 1)
-        guard let guest = stageGuests.first(where: { $0.id == "guest-elena-verna" }) ?? stageGuests.first else {
+    var currentEncounterProfile: GuestBattleProfile? {
+        guard let guestID = activeSession?.overworld.activeEncounter?.guestID else {
             return nil
         }
 
-        return .stageOnePrototype(
-            encounterGuest: OverworldNPCDescriptor(
-                id: guest.id,
-                displayName: guest.displayName,
-                tile: TilePosition(x: 10, y: 4)
-            )
-        )
+        return guestBattleCatalog.profile(for: guestID)
+    }
+
+    public var currentEncounterGuestTitle: String? {
+        currentEncounterProfile?.title
+    }
+
+    public var currentEncounterGuestEpisodeURL: URL? {
+        guard let episodeURL = currentEncounterProfile?.episodeURL else {
+            return nil
+        }
+
+        return URL(string: episodeURL)
+    }
+
+    public var currentPrototypeMap: OverworldMapDefinition? {
+        let stageGuests = encounterCatalog.guests(for: activeSession?.currentStage ?? 1)
+        let capturedGuestIDs = activeSession?.collection.capturedGuestIDs ?? []
+        let visibleGuests = stageGuests
+            .filter { !capturedGuestIDs.contains($0.id) }
+            .map {
+                OverworldNPCDescriptor(
+                    id: $0.id,
+                    displayName: $0.displayName,
+                    tile: TilePosition(x: 10, y: 4)
+                )
+            }
+
+        return .stageOnePrototype(encounterGuests: visibleGuests)
     }
 
     public func bootstrap() throws {
@@ -84,12 +139,13 @@ public final class AppStore {
     public func openCollection() { phase = .collection }
     public func openSettings() { phase = .settings }
     public func openAIConfiguration() { phase = .aiConfiguration }
+
     public func continueGame() {
         if activeSession == nil {
             activeSession = .newGame(playerName: "Player")
         }
+        restorePhaseFromSession()
         persistAutosave()
-        phase = .overworld
     }
 
     public func updateOverworld(_ overworld: OverworldState) {
@@ -115,10 +171,107 @@ public final class AppStore {
         persistAutosave()
     }
 
+    public func startBattle() {
+        guard
+            var activeSession,
+            let guestID = activeSession.overworld.activeEncounter?.guestID,
+            let profile = guestBattleCatalog.profile(for: guestID)
+        else {
+            return
+        }
+
+        activeSession.battle = BattleSessionFactory.make(
+            guest: profile,
+            player: activeSession.player,
+            bossGuestNames: battleFixture.rules.bossGuestNames,
+            questionCount: battleFixture.rules.defaultQuestionCount,
+            bonusIndex: battleBonusIndex(for: guestID, questionCount: battleFixture.rules.defaultQuestionCount)
+        )
+        self.activeSession = activeSession
+        phase = .battle
+        persistAutosave()
+    }
+
+    public func submitBattleAnswer(_ index: Int) {
+        guard var activeSession, let battle = activeSession.battle else { return }
+        activeSession.battle = battleRuntime.submit(answerIndex: index, to: battle)
+        self.activeSession = activeSession
+        phase = .battle
+        persistAutosave()
+    }
+
+    public func advanceBattle() {
+        guard var activeSession, let battle = activeSession.battle else { return }
+        activeSession.battle = battleRuntime.advance(battle)
+        self.activeSession = activeSession
+        phase = activeSession.battle?.phase == .result ? .battleResult : .battle
+        persistAutosave()
+    }
+
+    public func retryBattle() {
+        guard var activeSession, let battle = activeSession.battle else { return }
+        activeSession.battle = battleRuntime.retry(battle)
+        self.activeSession = activeSession
+        phase = .battle
+        persistAutosave()
+    }
+
+    public func finishBattleResult() {
+        guard var activeSession, let battle = activeSession.battle, battle.phase == .result else {
+            return
+        }
+
+        activeSession.player.xp += battle.xpGained
+        activeSession.player.hp = battle.playerCurrentHP
+        activeSession.player.maxHP = battle.playerMaxHP
+
+        if battle.won == true {
+            activeSession.collection.capture(guestID: battle.guest.id)
+        }
+
+        activeSession.battle = nil
+        activeSession.overworld.activeEncounter = nil
+        self.activeSession = activeSession
+        phase = .overworld
+        persistAutosave()
+    }
+
     public func returnHome() { phase = .home }
 
     private func persistAutosave() {
         guard let sessionStore, let activeSession else { return }
         try? sessionStore.save(activeSession, to: .autosave)
+    }
+
+    private var battleRuntime: BattleRuntime {
+        BattleRuntime(rules: battleFixture.rules)
+    }
+
+    private func restorePhaseFromSession() {
+        if activeSession?.battle?.phase == .result {
+            phase = .battleResult
+        } else if activeSession?.battle != nil {
+            phase = .battle
+        } else if activeSession?.overworld.activeEncounter != nil {
+            phase = .encounter
+        } else {
+            phase = .overworld
+        }
+    }
+
+    private func battleBonusIndex(for guestID: String, questionCount: Int) -> Int? {
+        guard questionCount > 0 else {
+            return nil
+        }
+
+        let checksum = guestID.unicodeScalars.reduce(0) { partialResult, scalar in
+            ((partialResult * 31) + Int(scalar.value)) % 1000
+        }
+        let roll = Double(checksum) / 1000.0
+        guard roll < battleFixture.rules.bonusQuestionChance else {
+            return nil
+        }
+
+        return checksum % questionCount
     }
 }
