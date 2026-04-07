@@ -31,13 +31,15 @@ public struct GuestBattleProfile: Equatable, Sendable {
 
 public struct GuestBattleCatalog: Sendable {
     public let bundle: NativeContractBundle
+    private let localizedGuestCatalog: LocalizedGuestCatalog
 
     public init(bundle: NativeContractBundle) {
         self.bundle = bundle
+        self.localizedGuestCatalog = LocalizedGuestCatalog(bundle: bundle)
     }
 
-    public func profile(for guestID: String) -> GuestBattleProfile? {
-        guard let guest = bundle.guestsEn.first(where: { $0.id == guestID }) else {
+    public func profile(for guestID: String, preferredLocaleIdentifier: String = "en") -> GuestBattleProfile? {
+        guard let guest = localizedGuestCatalog.guest(for: guestID, preferredLocaleIdentifier: preferredLocaleIdentifier) else {
             return nil
         }
 
