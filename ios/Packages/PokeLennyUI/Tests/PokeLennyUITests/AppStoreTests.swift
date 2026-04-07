@@ -9,10 +9,15 @@ import PokeLennyPersistence
 @Test func appStoreBootstrapsFromAutosaveIntoHomePhase() throws {
     let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
     let sessionStore = FileSessionStore(rootDirectory: tempRoot)
+    let settingsURL = tempRoot.appendingPathComponent("settings.json")
     let snapshot = SessionSnapshot.newGame(playerName: "Player")
     try sessionStore.save(snapshot, to: .autosave)
 
-    let store = AppStore(contractBundle: makeBundle(), sessionStore: sessionStore)
+    let store = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: sessionStore,
+        settingsStore: UserSettingsStore(fileURL: settingsURL)
+    )
     try store.bootstrap()
 
     #expect(store.phase == .home)
@@ -24,7 +29,8 @@ import PokeLennyPersistence
     let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
     let store = AppStore(
         contractBundle: makeBundle(),
-        sessionStore: FileSessionStore(rootDirectory: tempRoot)
+        sessionStore: FileSessionStore(rootDirectory: tempRoot),
+        settingsStore: UserSettingsStore(fileURL: tempRoot.appendingPathComponent("settings.json"))
     )
     try store.bootstrap()
     store.continueGame()
@@ -88,11 +94,16 @@ import PokeLennyPersistence
 @Test func continueGameRestoresActiveBattleFromAutosave() throws {
     let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
     let sessionStore = FileSessionStore(rootDirectory: tempRoot)
+    let settingsURL = tempRoot.appendingPathComponent("settings.json")
     var snapshot = SessionSnapshot.newGame(playerName: "Player")
     snapshot.battle = BattleState.preview(guestID: "guest-elena-verna")
     try sessionStore.save(snapshot, to: .autosave)
 
-    let store = AppStore(contractBundle: makeBundle(), sessionStore: sessionStore)
+    let store = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: sessionStore,
+        settingsStore: UserSettingsStore(fileURL: settingsURL)
+    )
     try store.bootstrap()
     store.continueGame()
 
@@ -103,6 +114,7 @@ import PokeLennyPersistence
 @Test func continueGameRestoresBattleResultFromAutosave() throws {
     let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
     let sessionStore = FileSessionStore(rootDirectory: tempRoot)
+    let settingsURL = tempRoot.appendingPathComponent("settings.json")
     var snapshot = SessionSnapshot.newGame(playerName: "Player")
     var battle = BattleState.preview(guestID: "guest-elena-verna")
     battle.phase = .result
@@ -110,7 +122,11 @@ import PokeLennyPersistence
     snapshot.battle = battle
     try sessionStore.save(snapshot, to: .autosave)
 
-    let store = AppStore(contractBundle: makeBundle(), sessionStore: sessionStore)
+    let store = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: sessionStore,
+        settingsStore: UserSettingsStore(fileURL: settingsURL)
+    )
     try store.bootstrap()
     store.continueGame()
 
@@ -128,13 +144,84 @@ import PokeLennyPersistence
 @Test func appStoreBootstrapLoadsFlattenedBundleResources() throws {
     let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
     let savesRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
+    let settingsURL = URL(fileURLWithPath: NSTemporaryDirectory())
+        .appendingPathComponent(UUID().uuidString)
+        .appendingPathExtension("json")
     try FileManager.default.createDirectory(at: tempRoot, withIntermediateDirectories: true)
     try writeFlattenedContract(to: tempRoot)
 
-    let store = AppStoreBootstrap.make(resourceRootURL: tempRoot, savesDirectory: savesRoot)
+    let store = AppStoreBootstrap.make(
+        resourceRootURL: tempRoot,
+        savesDirectory: savesRoot,
+        settingsFileURL: settingsURL
+    )
 
     #expect(store.phase == .home)
     #expect(store.collectionGuestCount == 1)
+}
+
+@MainActor
+@Test func appStoreBootstrapsWithPersistedSettings() throws {
+    let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
+    let settingsURL = tempRoot.appendingPathComponent("settings.json")
+    let settingsStore = UserSettingsStore(fileURL: settingsURL)
+    try settingsStore.save(
+        UserSettings(
+            preferences: AppPreferences(
+                language: .simplifiedChinese,
+                prefersReducedMotion: true,
+                aiHintsEnabled: false
+            ),
+            preferredAIProviderIdentifier: "gemini"
+        )
+    )
+
+    let store = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: FileSessionStore(rootDirectory: tempRoot),
+        settingsStore: settingsStore
+    )
+    try store.bootstrap()
+
+    #expect(store.userSettings.preferences.language == .simplifiedChinese)
+    #expect(store.userSettings.preferredAIProviderIdentifier == "gemini")
+}
+
+@MainActor
+@Test func saveGameCreatesManualSlotSummaryAndLoadGameRestoresEncounterPhase() throws {
+    let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
+    let settingsURL = tempRoot.appendingPathComponent("settings.json")
+    let settingsStore = UserSettingsStore(fileURL: settingsURL)
+    let store = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: FileSessionStore(rootDirectory: tempRoot),
+        settingsStore: settingsStore
+    )
+    try store.bootstrap()
+    store.updatePreferences(
+        AppPreferences(
+            language: .simplifiedChinese,
+            prefersReducedMotion: false,
+            aiHintsEnabled: true
+        )
+    )
+    store.continueGame()
+    store.presentEncounter(guestID: "guest-elena-verna")
+    store.saveGame(to: .slot1)
+
+    #expect(store.manualSaveSlots.count == 1)
+    #expect(store.manualSaveSlots.first?.slot == .slot1)
+
+    let reloaded = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: FileSessionStore(rootDirectory: tempRoot),
+        settingsStore: settingsStore
+    )
+    try reloaded.bootstrap()
+    reloaded.loadGame(from: .slot1)
+
+    #expect(reloaded.phase == .encounter)
+    #expect(reloaded.currentEncounterProfile?.locale == "zh")
 }
 
 private func makeBundle() -> NativeContractBundle {
@@ -193,7 +280,60 @@ private func makeBundle() -> NativeContractBundle {
                 ]
             )
         ],
-        guestsZh: [],
+        guestsZh: [
+            GuestPayload(
+                id: "guest-elena-verna",
+                displayName: "Elena Verna",
+                title: "增长顾问",
+                avatarPath: "assets/elena-front.webp",
+                stage: 1,
+                episodeURL: "https://example.com/elena-verna",
+                episodeTitle: "Elena Verna",
+                locale: "zh",
+                questions: [
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q1",
+                        prompt: "问题 1",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "解释 1",
+                        difficulty: "easy"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q2",
+                        prompt: "问题 2",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "解释 2",
+                        difficulty: "easy"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q3",
+                        prompt: "问题 3",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "解释 3",
+                        difficulty: "medium"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q4",
+                        prompt: "问题 4",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "解释 4",
+                        difficulty: "medium"
+                    ),
+                    GuestQuestionPayload(
+                        id: "guest-elena-verna-q5",
+                        prompt: "问题 5",
+                        choices: ["A", "B", "C", "D"],
+                        answer: "A",
+                        explanation: "解释 5",
+                        difficulty: "hard"
+                    )
+                ]
+            )
+        ],
         stages: [
             StagePayload(stage: 1, guestIDs: ["guest-elena-verna"])
         ],

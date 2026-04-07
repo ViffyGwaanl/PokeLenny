@@ -13,6 +13,8 @@ public struct RootShellView: View {
             switch store.phase {
             case .launching, .home:
                 HomeView(store: store)
+            case .saveSlots:
+                HomeView(store: store)
             case .collection:
                 CollectionView(store: store)
             case .settings:

@@ -11,6 +11,7 @@ public final class AppStore {
     public enum Phase: Equatable {
         case launching
         case home
+        case saveSlots
         case collection
         case settings
         case aiConfiguration
@@ -23,10 +24,13 @@ public final class AppStore {
     public private(set) var phase: Phase
     public private(set) var contractBundle: NativeContractBundle
     public private(set) var activeSession: SessionSnapshot?
+    public private(set) var userSettings: UserSettings
+    public private(set) var manualSaveSlots: [SaveSlotSummary]
     public private(set) var encounterCatalog: StageEncounterCatalog
     public private(set) var guestBattleCatalog: GuestBattleCatalog
     private let battleFixture: BattleFixtureBundle
     private let sessionStore: FileSessionStore?
+    private let settingsStore: UserSettingsStore?
 
     static let defaultBattleFixture = BattleFixtureBundle(
         rules: BattleRulesPayload(
@@ -54,14 +58,18 @@ public final class AppStore {
         phase: Phase = .launching,
         contractBundle: NativeContractBundle,
         battleFixture: BattleFixtureBundle? = nil,
-        sessionStore: FileSessionStore? = nil
+        sessionStore: FileSessionStore? = nil,
+        settingsStore: UserSettingsStore? = nil
     ) {
         self.phase = phase
         self.contractBundle = contractBundle
+        self.userSettings = UserSettings()
+        self.manualSaveSlots = []
         self.encounterCatalog = StageEncounterCatalog(bundle: contractBundle)
         self.guestBattleCatalog = GuestBattleCatalog(bundle: contractBundle)
         self.battleFixture = battleFixture ?? AppStore.defaultBattleFixture
         self.sessionStore = sessionStore
+        self.settingsStore = settingsStore
     }
 
     public var collectionGuestCount: Int {
@@ -84,7 +92,10 @@ public final class AppStore {
             return nil
         }
 
-        return encounterCatalog.guests(for: activeSession.currentStage).first(where: { $0.id == guestID })
+        return encounterCatalog.guests(
+            for: activeSession.currentStage,
+            preferredLocaleIdentifier: userSettings.preferences.language.rawValue
+        ).first(where: { $0.id == guestID })
     }
 
     var currentEncounterProfile: GuestBattleProfile? {
@@ -92,7 +103,10 @@ public final class AppStore {
             return nil
         }
 
-        return guestBattleCatalog.profile(for: guestID)
+        return guestBattleCatalog.profile(
+            for: guestID,
+            preferredLocaleIdentifier: userSettings.preferences.language.rawValue
+        )
     }
 
     public var currentEncounterGuestTitle: String? {
@@ -108,7 +122,10 @@ public final class AppStore {
     }
 
     public var currentPrototypeMap: OverworldMapDefinition? {
-        let stageGuests = encounterCatalog.guests(for: activeSession?.currentStage ?? 1)
+        let stageGuests = encounterCatalog.guests(
+            for: activeSession?.currentStage ?? 1,
+            preferredLocaleIdentifier: userSettings.preferences.language.rawValue
+        )
         let capturedGuestIDs = activeSession?.collection.capturedGuestIDs ?? []
         let visibleGuests = stageGuests
             .filter { !capturedGuestIDs.contains($0.id) }
@@ -124,9 +141,13 @@ public final class AppStore {
     }
 
     public func bootstrap() throws {
+        if let settingsStore, let settings = try? settingsStore.load() {
+            userSettings = settings
+        }
         if let sessionStore, let snapshot = try? sessionStore.load(from: .autosave) {
             activeSession = snapshot
         }
+        refreshManualSaveSlots()
         phase = .home
     }
 
@@ -137,6 +158,7 @@ public final class AppStore {
     }
 
     public func openCollection() { phase = .collection }
+    public func openSaveSlots() { phase = .saveSlots }
     public func openSettings() { phase = .settings }
     public func openAIConfiguration() { phase = .aiConfiguration }
 
@@ -146,6 +168,29 @@ public final class AppStore {
         }
         restorePhaseFromSession()
         persistAutosave()
+    }
+
+    public func updatePreferences(_ preferences: AppPreferences) {
+        userSettings.preferences = preferences
+        persistSettings()
+    }
+
+    public func updatePreferredAIProviderIdentifier(_ identifier: String?) {
+        userSettings.preferredAIProviderIdentifier = identifier
+        persistSettings()
+    }
+
+    public func saveGame(to slot: SaveSlot) {
+        guard let sessionStore, let activeSession else { return }
+        try? sessionStore.save(activeSession, to: slot)
+        refreshManualSaveSlots()
+    }
+
+    public func loadGame(from slot: SaveSlot) {
+        guard let sessionStore, let snapshot = try? sessionStore.load(from: slot) else { return }
+        activeSession = snapshot
+        refreshManualSaveSlots()
+        restorePhaseFromSession()
     }
 
     public func updateOverworld(_ overworld: OverworldState) {
@@ -241,6 +286,20 @@ public final class AppStore {
     private func persistAutosave() {
         guard let sessionStore, let activeSession else { return }
         try? sessionStore.save(activeSession, to: .autosave)
+    }
+
+    private func persistSettings() {
+        guard let settingsStore else { return }
+        try? settingsStore.save(userSettings)
+    }
+
+    private func refreshManualSaveSlots() {
+        guard let sessionStore else {
+            manualSaveSlots = []
+            return
+        }
+
+        manualSaveSlots = (try? sessionStore.listSlots()) ?? []
     }
 
     private var battleRuntime: BattleRuntime {
