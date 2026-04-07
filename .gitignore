@@ -42,3 +42,9 @@ NPC_PRIORITY_STAGES.md
 SIMPLE_GAMIFICATION.md
 SUPABASE_SETUP.md
 TODO.md
+
+# Local planning/tool state
+.superpowers/
+
+# Local source/reference corpus
+lennys-newsletterpodcastdata-all/
