@@ -1,5 +1,4 @@
 import { Scene } from 'phaser';
-import WebFont from 'webfontloader';
 
 export class Boot extends Scene
 {
@@ -14,35 +13,21 @@ export class Boot extends Scene
         //  The smaller the file size of the assets, the better, as the Boot Scene itself has no preloader.
 
         this.load.image('background', 'assets/bg.webp');
-
-        // Load web fonts before anything else
-        this.fontsReady = false;
-
-        WebFont.load({
-            google: {
-                families: ['Press Start 2P']
-            },
-            active: () => {
-                this.fontsReady = true;
-            },
-            inactive: () => {
-                // Font failed to load, continue anyway
-                this.fontsReady = true;
-            }
-        });
     }
 
     create ()
     {
-        // Wait for fonts to be ready before starting Preloader
-        const checkFonts = () => {
-            if (this.fontsReady) {
+        const startPreloader = () => {
+            this.time.delayedCall(50, () => {
                 this.scene.start('Preloader');
-            } else {
-                this.time.delayedCall(50, checkFonts);
-            }
+            });
         };
 
-        checkFonts();
+        if (document.fonts?.ready) {
+            document.fonts.ready.finally(startPreloader);
+            return;
+        }
+
+        startPreloader();
     }
 }

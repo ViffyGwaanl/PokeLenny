@@ -306,7 +306,7 @@ export class Overworld extends Scene
         this.cursors = this.input.keyboard.createCursorKeys();
         this.keys = this.input.keyboard.addKeys('W,A,S,D,C,SPACE,ENTER,L,J');
 
-        // Mobile touch controls (disabled)
+        // Recreate mobile touch controls for touch devices after scene setup
         this.destroyMobileControls();
 
         // Initialize Music Manager
@@ -676,6 +676,9 @@ export class Overworld extends Scene
         } else {
             console.log(`✓ Successfully placed ${npcCount} NPCs for level ${this.currentLevel}`);
         }
+
+        this.destroyMobileControls();
+        this.createMobileControls();
     }
 
     clearAllNPCs()

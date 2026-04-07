@@ -105,7 +105,7 @@ import check from '@iconify/icons-pixelarticons/check';
 import close from '@iconify/icons-pixelarticons/close';
 import arrowLeft from '@iconify/icons-pixelarticons/arrow-left';
 import arrowRight from '@iconify/icons-pixelarticons/arrow-right';
-import { leaderboardService } from '../services/supabase-leaderboard.js';
+import { leaderboardService } from '../services/leaderboard.js';
 
 const props = defineProps({
   isActive: {
@@ -136,14 +136,15 @@ const currentPagePlayers = computed(() => {
   // Map database fields to component fields and mark current player by session_id
   return leaderboardData.value.slice(start, end).map(player => ({
     id: player.id,
-    name: player.player_name,
+    name: player.player_name ?? player.name,
     level: player.level,
     xp: player.xp ?? 0,
     captured: player.captured,
     total: player.total,
     correct: player.correct ?? 0,
     wrong: player.wrong ?? 0,
-    isCurrentPlayer: player.session_id && player.session_id === props.currentPlayer.sessionId
+    isCurrentPlayer: (player.session_id ?? player.sessionId)
+      && (player.session_id ?? player.sessionId) === props.currentPlayer.sessionId
   }));
 });
 

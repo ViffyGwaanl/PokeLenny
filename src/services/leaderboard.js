@@ -15,13 +15,19 @@ export const leaderboardService = {
     const leaderboard = this.getLeaderboard();
 
     const entry = {
-      id: Date.now().toString(),
+      id: playerData.sessionId || Date.now().toString(),
+      session_id: playerData.sessionId || null,
       name: playerData.name,
+      player_name: playerData.name,
       level: playerData.level,
+      xp: playerData.xp ?? 0,
       maxHp: playerData.maxHp,
+      max_hp: playerData.maxHp,
       captured: playerData.captured,
       total: playerData.total,
       accuracy: playerData.accuracy,
+      correct: playerData.correct ?? 0,
+      wrong: playerData.wrong ?? 0,
       timestamp: new Date().toISOString()
     };
 

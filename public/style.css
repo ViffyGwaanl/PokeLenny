@@ -4,6 +4,13 @@
   font-display: swap;
 }
 
+/* Offline fallback for the pixel font used across Phaser scenes and Vue UI. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('/assets/fonts/zpix.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
   --cjk-font: 'Zpix', monospace;
 }

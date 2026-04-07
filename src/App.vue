@@ -19,7 +19,7 @@ import TutorialModal from './components/TutorialModal.vue';
 import LeaderboardPanel from './components/LeaderboardPanel.vue';
 import { EventBus } from './game/EventBus';
 import guestDataManager from './game/GuestData';
-import { leaderboardService } from './services/supabase-leaderboard.js';
+import { leaderboardService } from './services/leaderboard.js';
 import { getStageOpponents, STAGE_CONFIG, getTotalStages } from './game/StageConfig.js';
 import SettingsModal from './components/SettingsModal.vue';
 import { useI18n } from 'vue-i18n';
@@ -268,7 +268,7 @@ function handleGuestCaptured(payload) {
     // Notify Overworld to remove this NPC
     EventBus.emit('remove-npc', guestId);
 
-    // Save score to global leaderboard (async, non-blocking)
+    // Save score locally (async-compatible, non-blocking)
     saveScoreToLeaderboard();
 
   }
@@ -926,8 +926,6 @@ onUnmounted(() => {
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-
 * {
   margin: 0;
   padding: 0;
