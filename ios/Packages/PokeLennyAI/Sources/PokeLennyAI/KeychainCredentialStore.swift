@@ -53,6 +53,19 @@ public struct KeychainCredentialStore: CredentialStore, Sendable {
             throw KeychainCredentialStoreError.osStatus(status)
         }
     }
+
+    public func deleteAPIKey(for provider: AIProvider) throws {
+        let query: [CFString: Any] = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service,
+            kSecAttrAccount: provider.rawValue
+        ]
+
+        let status = SecItemDelete(query as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else {
+            throw KeychainCredentialStoreError.osStatus(status)
+        }
+    }
 }
 
 public enum KeychainCredentialStoreError: Error, Equatable, Sendable {

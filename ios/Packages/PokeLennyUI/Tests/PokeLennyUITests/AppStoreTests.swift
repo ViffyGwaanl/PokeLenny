@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import PokeLennyAI
 import PokeLennyContent
 import PokeLennyDomain
 import PokeLennyPersistence
@@ -224,6 +225,110 @@ import PokeLennyPersistence
     #expect(reloaded.currentEncounterProfile?.locale == "zh")
 }
 
+@MainActor
+@Test func startNewGameReplacesExistingSession() throws {
+    let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
+    let store = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: FileSessionStore(rootDirectory: tempRoot),
+        settingsStore: UserSettingsStore(fileURL: tempRoot.appendingPathComponent("settings.json"))
+    )
+    try store.bootstrap()
+    store.continueGame()
+    store.presentEncounter(guestID: "guest-elena-verna")
+
+    store.startNewGame(playerName: "Fresh")
+
+    #expect(store.activeSession?.playerName == "Fresh")
+    #expect(store.phase == .overworld)
+    #expect(store.activeSession?.overworld.activeEncounter == nil)
+}
+
+@MainActor
+@Test func openSaveSlotsTransitionsIntoDedicatedPhase() throws {
+    let store = AppStore(contractBundle: makeBundle())
+    try store.bootstrap()
+
+    store.openSaveSlots()
+
+    #expect(store.phase == .saveSlots)
+}
+
+@MainActor
+@Test func startBattleUsesPreferredLanguageContent() throws {
+    let store = AppStore(contractBundle: makeBundle())
+    try store.bootstrap()
+    store.updatePreferences(
+        AppPreferences(
+            language: .simplifiedChinese,
+            prefersReducedMotion: false,
+            aiHintsEnabled: true
+        )
+    )
+    store.continueGame()
+    store.presentEncounter(guestID: "guest-elena-verna")
+
+    store.startBattle()
+
+    #expect(store.activeBattle?.guest.title == "增长顾问")
+    #expect(store.activeBattle?.questions.first?.prompt == "问题 1")
+}
+
+@MainActor
+@Test func collectionEntriesUseLocalizedFallbackPerGuest() throws {
+    let store = AppStore(contractBundle: makePartiallyLocalizedBundle())
+    try store.bootstrap()
+    store.updatePreferences(
+        AppPreferences(
+            language: .simplifiedChinese,
+            prefersReducedMotion: false,
+            aiHintsEnabled: true
+        )
+    )
+
+    #expect(store.collectionEntries.count == 2)
+    #expect(store.collectionEntries.first?.title == "增长顾问")
+    #expect(store.collectionEntries.last?.displayName == "English Only")
+    #expect(store.collectionEntries.last?.title == "Solo Founder")
+}
+
+@MainActor
+@Test func appStorePersistsAIProviderConfigurationThroughStoreLayer() throws {
+    let tempRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(UUID().uuidString)
+    let settingsURL = tempRoot.appendingPathComponent("settings.json")
+    let configurationStore = AIProviderConfigurationStore(
+        fileURL: tempRoot.appendingPathComponent("ai-provider-configurations.json"),
+        credentialStore: InMemoryCredentialStore()
+    )
+    let store = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: FileSessionStore(rootDirectory: tempRoot),
+        settingsStore: UserSettingsStore(fileURL: settingsURL),
+        aiConfigurationStore: configurationStore
+    )
+    try store.bootstrap()
+
+    try store.saveAIProviderConfiguration(
+        provider: .gemini,
+        baseURLString: "https://example.com/v1beta",
+        modelIdentifier: "gemini-custom",
+        apiKey: "secret-key"
+    )
+
+    let reloaded = AppStore(
+        contractBundle: makeBundle(),
+        sessionStore: FileSessionStore(rootDirectory: tempRoot),
+        settingsStore: UserSettingsStore(fileURL: settingsURL),
+        aiConfigurationStore: configurationStore
+    )
+    try reloaded.bootstrap()
+
+    #expect(reloaded.preferredAIProvider == .gemini)
+    #expect(try reloaded.aiConfiguration(for: .gemini).profile.baseURL == URL(string: "https://example.com/v1beta")!)
+    #expect(try reloaded.aiConfiguration(for: .gemini).profile.modelIdentifier == "gemini-custom")
+    #expect(try reloaded.apiKey(for: .gemini) == "secret-key")
+}
+
 private func makeBundle() -> NativeContractBundle {
     NativeContractBundle(
         guestsEn: [
@@ -355,6 +460,69 @@ private func makeBundle() -> NativeContractBundle {
             )
         ]
     )
+}
+
+private func makePartiallyLocalizedBundle() -> NativeContractBundle {
+    NativeContractBundle(
+        guestsEn: [
+            GuestPayload(
+                id: "guest-elena-verna",
+                displayName: "Elena Verna",
+                title: "Growth Advisor",
+                avatarPath: nil,
+                stage: 1,
+                episodeURL: nil,
+                episodeTitle: nil,
+                locale: "en",
+                questions: []
+            ),
+            GuestPayload(
+                id: "guest-english-only",
+                displayName: "English Only",
+                title: "Solo Founder",
+                avatarPath: nil,
+                stage: 2,
+                episodeURL: nil,
+                episodeTitle: nil,
+                locale: "en",
+                questions: []
+            )
+        ],
+        guestsZh: [
+            GuestPayload(
+                id: "guest-elena-verna",
+                displayName: "Elena Verna",
+                title: "增长顾问",
+                avatarPath: nil,
+                stage: 1,
+                episodeURL: nil,
+                episodeTitle: nil,
+                locale: "zh",
+                questions: []
+            )
+        ],
+        stages: [
+            StagePayload(stage: 1, guestIDs: ["guest-elena-verna"]),
+            StagePayload(stage: 2, guestIDs: ["guest-english-only"])
+        ],
+        worlds: []
+    )
+}
+
+private final class InMemoryCredentialStore: CredentialStore, @unchecked Sendable {
+    private var keys: [AIProvider: String] = [:]
+
+    func loadAPIKey(for provider: AIProvider) throws -> String? {
+        keys[provider]
+    }
+
+    func saveAPIKey(_ apiKey: String, for provider: AIProvider) throws {
+        keys[provider] = apiKey
+    }
+
+    func deleteAPIKey(for provider: AIProvider) throws {
+        keys[provider] = nil
+    }
 }
 
 private func writeFlattenedContract(to root: URL) throws {

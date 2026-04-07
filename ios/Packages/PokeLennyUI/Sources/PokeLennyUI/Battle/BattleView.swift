@@ -9,27 +9,41 @@ public struct BattleView: View {
     }
 
     public var body: some View {
+        let strings = store.strings
+
         if let battle = store.activeBattle, let question = currentQuestion(in: battle) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    BattleHeaderCard(battle: battle)
-                    BattleQuestionCard(
-                        battle: battle,
-                        question: question,
-                        onSelect: store.submitBattleAnswer
-                    )
-                    if battle.phase == .feedback {
-                        BattleFeedbackCard(
-                            explanation: question.explanation,
-                            answeredCorrectly: battle.lastAnswerWasCorrect == true,
-                            onContinue: store.advanceBattle
-                        )
+            GeometryReader { geometry in
+                ScrollView {
+                    Group {
+                        if geometry.size.width >= 900 {
+                            HStack(alignment: .top, spacing: 24) {
+                                battleSidebar(battle: battle, question: question, strings: strings)
+                                    .frame(maxWidth: 360, alignment: .leading)
+                                BattleQuestionCard(
+                                    strings: strings,
+                                    battle: battle,
+                                    question: question,
+                                    onSelect: store.submitBattleAnswer
+                                )
+                            }
+                        } else {
+                            VStack(alignment: .leading, spacing: 20) {
+                                battleSidebar(battle: battle, question: question, strings: strings)
+                                BattleQuestionCard(
+                                    strings: strings,
+                                    battle: battle,
+                                    question: question,
+                                    onSelect: store.submitBattleAnswer
+                                )
+                            }
+                        }
                     }
+                    .frame(maxWidth: 1000, alignment: .leading)
+                    .padding(24)
                 }
-                .padding(24)
             }
         } else {
-            ProgressView("Preparing battle…")
+            ProgressView(strings.language == .english ? "Preparing battle…" : "正在准备战斗…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
@@ -41,19 +55,39 @@ public struct BattleView: View {
 
         return battle.questions[battle.currentQuestionIndex]
     }
+
+    @ViewBuilder
+    private func battleSidebar(
+        battle: BattleState,
+        question: BattleQuestionSnapshot,
+        strings: AppStrings
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 20) {
+            BattleHeaderCard(battle: battle, strings: strings)
+            if battle.phase == .feedback {
+                BattleFeedbackCard(
+                    strings: strings,
+                    explanation: question.explanation,
+                    answeredCorrectly: battle.lastAnswerWasCorrect == true,
+                    onContinue: store.advanceBattle
+                )
+            }
+        }
+    }
 }
 
 private struct BattleHeaderCard: View {
     let battle: BattleState
+    let strings: AppStrings
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(battle.guest.displayName)
                 .font(.largeTitle.bold())
             HStack {
-                BattleMetric(title: "HP", value: "\(battle.playerCurrentHP)/\(battle.playerMaxHP)")
-                BattleMetric(title: "XP", value: "+\(battle.xpGained)")
-                BattleMetric(title: "Question", value: "\(battle.currentQuestionIndex + 1)/\(battle.questions.count)")
+                BattleMetric(title: strings.hpLabel, value: "\(battle.playerCurrentHP)/\(battle.playerMaxHP)")
+                BattleMetric(title: strings.xpLabel, value: "+\(battle.xpGained)")
+                BattleMetric(title: strings.questionLabel, value: "\(battle.currentQuestionIndex + 1)/\(battle.questions.count)")
             }
         }
         .padding(20)
@@ -63,6 +97,7 @@ private struct BattleHeaderCard: View {
 }
 
 private struct BattleQuestionCard: View {
+    let strings: AppStrings
     let battle: BattleState
     let question: BattleQuestionSnapshot
     let onSelect: (Int) -> Void
@@ -72,7 +107,7 @@ private struct BattleQuestionCard: View {
             Text(question.prompt)
                 .font(.title3.weight(.semibold))
             if question.isBonus {
-                Text("Bonus Question")
+                Text(strings.bonusQuestion)
                     .font(.caption.weight(.semibold))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
@@ -111,17 +146,18 @@ private struct BattleQuestionCard: View {
 }
 
 private struct BattleFeedbackCard: View {
+    let strings: AppStrings
     let explanation: String
     let answeredCorrectly: Bool
     let onContinue: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(answeredCorrectly ? "Correct" : "Not quite")
+            Text(answeredCorrectly ? strings.answeredCorrectly : strings.answeredIncorrectly)
                 .font(.headline.weight(.semibold))
             Text(explanation)
                 .foregroundStyle(.secondary)
-            Button("Continue") {
+            Button(strings.continueTitle) {
                 onContinue()
             }
             .buttonStyle(.borderedProminent)

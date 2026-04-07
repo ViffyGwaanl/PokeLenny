@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import PokeLennyAI
 import PokeLennyContent
 import PokeLennyDomain
 import PokeLennyGameKit
@@ -8,6 +9,15 @@ import PokeLennyPersistence
 @MainActor
 @Observable
 public final class AppStore {
+    public struct CollectionEntry: Equatable, Sendable {
+        public let id: String
+        public let displayName: String
+        public let title: String?
+        public let stage: Int?
+        public let questionCount: Int
+        public let isCaptured: Bool
+    }
+
     public enum Phase: Equatable {
         case launching
         case home
@@ -31,6 +41,7 @@ public final class AppStore {
     private let battleFixture: BattleFixtureBundle
     private let sessionStore: FileSessionStore?
     private let settingsStore: UserSettingsStore?
+    private let aiConfigurationStore: AIProviderConfigurationStore?
 
     static let defaultBattleFixture = BattleFixtureBundle(
         rules: BattleRulesPayload(
@@ -59,7 +70,8 @@ public final class AppStore {
         contractBundle: NativeContractBundle,
         battleFixture: BattleFixtureBundle? = nil,
         sessionStore: FileSessionStore? = nil,
-        settingsStore: UserSettingsStore? = nil
+        settingsStore: UserSettingsStore? = nil,
+        aiConfigurationStore: AIProviderConfigurationStore? = nil
     ) {
         self.phase = phase
         self.contractBundle = contractBundle
@@ -70,6 +82,7 @@ public final class AppStore {
         self.battleFixture = battleFixture ?? AppStore.defaultBattleFixture
         self.sessionStore = sessionStore
         self.settingsStore = settingsStore
+        self.aiConfigurationStore = aiConfigurationStore
     }
 
     public var collectionGuestCount: Int {
@@ -78,6 +91,36 @@ public final class AppStore {
 
     public var hasActiveSession: Bool {
         activeSession != nil
+    }
+
+    public var strings: AppStrings {
+        AppStrings(language: userSettings.preferences.language)
+    }
+
+    public var preferredAIProvider: AIProvider {
+        AIProvider(rawValue: userSettings.preferredAIProviderIdentifier ?? "") ?? .openAI
+    }
+
+    public var collectionEntries: [CollectionEntry] {
+        let guests = LocalizedGuestCatalog(bundle: contractBundle).guests(
+            preferredLocaleIdentifier: userSettings.preferences.language.rawValue
+        )
+        let capturedGuestIDs = activeSession?.collection.capturedGuestIDs ?? []
+
+        return guests
+            .map {
+                CollectionEntry(
+                    id: $0.id,
+                    displayName: $0.displayName,
+                    title: $0.title,
+                    stage: $0.stage,
+                    questionCount: $0.questions.count,
+                    isCaptured: capturedGuestIDs.contains($0.id)
+                )
+            }
+            .sorted {
+                ($0.stage ?? .max, $0.displayName) < ($1.stage ?? .max, $1.displayName)
+            }
     }
 
     public var activeBattle: BattleState? {
@@ -170,6 +213,12 @@ public final class AppStore {
         persistAutosave()
     }
 
+    public func startNewGame(playerName: String = "Player") {
+        activeSession = .newGame(playerName: playerName)
+        restorePhaseFromSession()
+        persistAutosave()
+    }
+
     public func updatePreferences(_ preferences: AppPreferences) {
         userSettings.preferences = preferences
         persistSettings()
@@ -178,6 +227,40 @@ public final class AppStore {
     public func updatePreferredAIProviderIdentifier(_ identifier: String?) {
         userSettings.preferredAIProviderIdentifier = identifier
         persistSettings()
+    }
+
+    public func aiConfiguration(for provider: AIProvider) throws -> AIProviderConfiguration {
+        try aiConfigurationStore?.loadConfiguration(for: provider) ?? .default(for: provider)
+    }
+
+    public func apiKey(for provider: AIProvider) throws -> String? {
+        try aiConfigurationStore?.loadAPIKey(for: provider)
+    }
+
+    public func saveAIProviderConfiguration(
+        provider: AIProvider,
+        baseURLString: String,
+        modelIdentifier: String,
+        apiKey: String
+    ) throws {
+        let defaultProfile = AIProviderProfile.defaultProfile(for: provider)
+        let normalizedBaseURLString = baseURLString.trimmingCharacters(in: .whitespacesAndNewlines)
+        let configuration = AIProviderConfiguration(
+            profile: AIProviderProfile(
+                provider: provider,
+                displayName: defaultProfile.displayName,
+                baseURL: URL(string: normalizedBaseURLString) ?? defaultProfile.baseURL,
+                modelIdentifier: modelIdentifier.trimmingCharacters(in: .whitespacesAndNewlines)
+            )
+        )
+
+        if let aiConfigurationStore {
+            try aiConfigurationStore.saveConfiguration(configuration, apiKey: apiKey)
+        } else {
+            _ = try configuration.validated()
+        }
+
+        updatePreferredAIProviderIdentifier(provider.rawValue)
     }
 
     public func saveGame(to slot: SaveSlot) {
@@ -191,6 +274,20 @@ public final class AppStore {
         activeSession = snapshot
         refreshManualSaveSlots()
         restorePhaseFromSession()
+    }
+
+    public func deleteGame(in slot: SaveSlot) {
+        guard let sessionStore else { return }
+        try? sessionStore.delete(slot)
+        refreshManualSaveSlots()
+    }
+
+    public func saveSummary(for slot: SaveSlot) -> SaveSlotSummary? {
+        if slot == .autosave {
+            return try? sessionStore?.summary(for: .autosave)
+        }
+
+        return manualSaveSlots.first(where: { $0.slot == slot })
     }
 
     public func updateOverworld(_ overworld: OverworldState) {
@@ -220,7 +317,10 @@ public final class AppStore {
         guard
             var activeSession,
             let guestID = activeSession.overworld.activeEncounter?.guestID,
-            let profile = guestBattleCatalog.profile(for: guestID)
+            let profile = guestBattleCatalog.profile(
+                for: guestID,
+                preferredLocaleIdentifier: userSettings.preferences.language.rawValue
+            )
         else {
             return
         }
