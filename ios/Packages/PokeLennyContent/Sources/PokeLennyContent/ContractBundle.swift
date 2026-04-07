@@ -27,12 +27,87 @@ public struct NativeContractBundle: Sendable {
 public struct GuestPayload: Codable, Equatable, Sendable {
     public let id: String
     public let displayName: String
+    public let title: String?
+    public let avatarPath: String?
     public let stage: Int?
+    public let episodeURL: String?
+    public let episodeTitle: String?
+    public let locale: String?
+    public let questions: [GuestQuestionPayload]
 
-    public init(id: String, displayName: String, stage: Int?) {
+    public init(
+        id: String,
+        displayName: String,
+        title: String? = nil,
+        avatarPath: String? = nil,
+        stage: Int? = nil,
+        episodeURL: String? = nil,
+        episodeTitle: String? = nil,
+        locale: String? = nil,
+        questions: [GuestQuestionPayload] = []
+    ) {
         self.id = id
         self.displayName = displayName
+        self.title = title
+        self.avatarPath = avatarPath
         self.stage = stage
+        self.episodeURL = episodeURL
+        self.episodeTitle = episodeTitle
+        self.locale = locale
+        self.questions = questions
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case displayName
+        case title
+        case avatarPath
+        case stage
+        case episodeURL
+        case episodeTitle
+        case locale
+        case questions
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        displayName = try container.decode(String.self, forKey: .displayName)
+        title = try container.decodeIfPresent(String.self, forKey: .title)
+        avatarPath = try container.decodeIfPresent(String.self, forKey: .avatarPath)
+        stage = try container.decodeIfPresent(Int.self, forKey: .stage)
+        episodeURL = try container.decodeIfPresent(String.self, forKey: .episodeURL)
+        episodeTitle = try container.decodeIfPresent(String.self, forKey: .episodeTitle)
+        locale = try container.decodeIfPresent(String.self, forKey: .locale)
+        questions = try container.decodeIfPresent([GuestQuestionPayload].self, forKey: .questions) ?? []
+    }
+}
+
+public struct GuestQuestionPayload: Codable, Equatable, Sendable {
+    public let id: String
+    public let prompt: String
+    public let choices: [String]
+    public let answer: String
+    public let explanation: String
+    public let difficulty: String?
+    public let difficultyRaw: String?
+
+    public init(
+        id: String,
+        prompt: String = "",
+        choices: [String] = [],
+        answer: String = "",
+        explanation: String = "",
+        difficulty: String? = nil,
+        difficultyRaw: String? = nil
+    ) {
+        self.id = id
+        self.prompt = prompt
+        self.choices = choices
+        self.answer = answer
+        self.explanation = explanation
+        self.difficulty = difficulty
+        self.difficultyRaw = difficultyRaw
     }
 }
 

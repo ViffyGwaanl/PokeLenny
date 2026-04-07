@@ -18,4 +18,8 @@ public struct CollectionState: Codable, Equatable, Sendable {
     public init(capturedGuestIDs: Set<String> = []) {
         self.capturedGuestIDs = capturedGuestIDs
     }
+
+    public mutating func capture(guestID: String) {
+        capturedGuestIDs.insert(guestID)
+    }
 }

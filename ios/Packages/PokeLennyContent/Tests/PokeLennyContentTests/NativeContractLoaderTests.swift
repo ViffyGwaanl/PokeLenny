@@ -57,3 +57,20 @@ import Testing
     #expect(bundle.stages.count == 1)
     #expect(bundle.worlds.count == 1)
 }
+
+@Test func contractLoaderDecodesGuestBattleFields() throws {
+    let loader = NativeContractLoader(
+        bundleRootURL: URL(fileURLWithPath: "../../Resources/ios-contract", isDirectory: true)
+    )
+
+    let bundle = try loader.load()
+    let elena = try #require(bundle.guestsEn.first(where: { $0.id == "guest-elena-verna" }))
+
+    #expect(elena.title == "Growth Advisor")
+    #expect(elena.avatarPath == "assets/elena-front.webp")
+    #expect(elena.episodeURL?.contains("elena-verna") == true)
+    #expect(elena.episodeTitle == "Elena Verna")
+    #expect(elena.locale == "en")
+    #expect(elena.questions.count == 5)
+    #expect(elena.questions.first?.prompt.isEmpty == false)
+}
